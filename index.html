@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas Hunter Camp 聖誕露營餐食管理</title>
+<meta property="og:image" content="cover.jpg">
+<meta name="claude:search" content="聖誕節四天三夜露營的餐食規劃與採購清單工具，可安排每天早午晚餐、為每道料理列出食材並指定由 YY 或 TL 採購，勾選已購買項目。內建 46 道露營食譜，包含歐洲在地與創意料理，可一鍵加入餐表。復古森林獵人手帳風格，深綠、酒紅與羊皮紙色。資料存在雲端，多支手機即時共用同一份清單，也可匯出與匯入 JSON 備份。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f1e7d0,#101a15);--paper:light-dark(#fbf6ea,#18261f);--ink:light-dark(#2b2119,#f0e7d4);--mute:light-dark(#6e604f,#b5aa94);--line:light-dark(#dccfb2,#2e4136);--green:light-dark(#1f3d2e,#8fc0a0);--wine:light-dark(#7c1e2a,#ec95a0);--brown:light-dark(#6b4a2f,#cfa881);--gold:light-dark(#a07a28,#dcb95f);--forest:#1c3729;--wineb:#7c1e2a;--cream:#f6eedb;--yy:light-dark(#1f3d2e,#8fc0a0);--tl:light-dark(#7c1e2a,#ec95a0);--en:"IM Fell English SC","Noto Serif TC",Georgia,serif;--zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;--zhs:"Noto Serif TC","PingFang TC",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);background-image:radial-gradient(circle at 15% 10%,light-dark(#fff8e6,#16241d) 0,transparent 40%),radial-gradient(circle at 85% 70%,light-dark(#e9dcbc,#0c1410) 0,transparent 45%);background-attachment:fixed;color:var(--ink);font:16px/1.55 var(--zh);overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{margin:0;line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(min-width:900px){body{padding-bottom:40px}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--forest);color:var(--cream);border-bottom:3px double var(--gold)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;flex:1}
+.brand svg{flex:none}
+.brand b{font:400 20px/1.05 var(--en);letter-spacing:.02em;display:block}
+.brand small{font-size:12px;opacity:.8;display:block}
+.saved{font-size:12px;opacity:.85;text-align:right;line-height:1.3}
+@media(max-width:440px){.brand b{font-size:16px}.brand small{font-size:11px}}
+.saved.warn{color:#ffb3b3;opacity:1}
+.tabs{display:none}
+@media(min-width:900px){.tabs{display:flex;gap:4px;order:2}.tabs a{color:var(--cream);text-decoration:none;padding:8px 14px;border-radius:6px;font-weight:500}.tabs a[aria-current=page]{background:var(--cream);color:var(--forest)}.saved{order:3}}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--forest);border-top:3px double var(--gold);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.bnav a{color:#d9cfb8;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;font-size:13px;min-height:60px;justify-content:center;position:relative}
+.bnav a svg{width:24px;height:24px}
+.bnav a[aria-current=page]{color:#fff;background:#ffffff14}
+.bnav a[aria-current=page]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;background:var(--gold)}
+.bnav .n{position:absolute;top:5px;right:calc(50% - 26px);background:var(--wineb);color:#fff;font-size:11px;border-radius:9px;padding:0 6px;line-height:17px}
+@media(min-width:900px){.bnav{display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#overview" aria-label="回到露營總覽">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#d6b35a" stroke-width="1.5"/><path d="M20 7l7 11h-4l6 9h-5l4 6H12l4-6h-5l6-9h-4z" fill="#d6b35a"/><rect x="18.5" y="33" width="3" height="3" fill="#d6b35a"/></svg>
+      <span><b>Christmas Hunter Camp</b><small>聖誕老獵人露營餐食管理所</small></span>
+    </a>
+    <nav class="tabs" aria-label="主要導覽">
+      <a href="#overview" data-nav="overview">露營總覽</a>
+      <a href="#plan" data-nav="plan">餐食規劃</a>
+      <a href="#shop" data-nav="shop">採購清單</a>
+      <a href="#recipes" data-nav="recipes">料理食譜</a>
+    </nav>
+    <div class="saved" id="saved">尚未儲存</div>
+  </div>
+</header>
+
+<style>
+main{padding:18px 0 30px}
+.sec-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.sec-h h2{font:700 26px/1.15 var(--zhs);color:var(--green)}
+.sec-h h2 span{display:block;font:400 15px/1.2 var(--en);color:var(--brown);letter-spacing:.03em;margin-bottom:4px}
+.sec-h p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 16px;border-radius:8px;border:1.5px solid var(--green);background:transparent;color:var(--green);font-weight:500;text-decoration:none}
+.btn.solid{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.btn.wine{background:var(--wineb);border-color:var(--wineb);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.btn.danger{border-color:var(--wine);color:var(--wine)}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:14px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 0 light-dark(#0000000d,#0004)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:6px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--paper);font-weight:500}
+.chip[aria-pressed=true]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+.chip.yy[aria-pressed=true]{background:light-dark(#1f3d2e,#2f5a44)}
+.chip.tl[aria-pressed=true]{background:var(--wineb);border-color:var(--wineb)}
+.badge{display:inline-block;font:700 12px/1 var(--zh);padding:4px 7px;border-radius:4px;border:1.5px solid currentColor;letter-spacing:.04em}
+.badge.YY{color:var(--yy)}.badge.TL{color:var(--tl)}
+.stamp{display:inline-block;font:500 12px/1.2 var(--zh);color:var(--wine);border:1.5px dashed var(--wine);border-radius:4px;padding:2px 6px;transform:rotate(-1.5deg)}
+.muted{color:var(--mute)}
+.empty{color:var(--mute);font-size:14px;padding:6px 0}
+</style>
+<main class="wrap">
+
+<!-- ===== 露營總覽 ===== -->
+<style>
+.hero{background:var(--forest);color:var(--cream);border-radius:14px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);position:relative;border:3px double var(--gold)}.hero-art{order:-1;border-bottom:3px double var(--gold)}
+.hero-t{padding:22px 20px 18px;position:relative;z-index:1}
+.hero-t .en{font:400 clamp(30px,6vw,50px)/1.02 var(--en);letter-spacing:.02em}
+.hero-t .zh{font:700 18px/1.3 var(--zhs);margin-top:8px;color:#e9d9a6}
+.hero-t .tag{font:italic 400 17px/1.3 "IM Fell English",serif;opacity:.85;margin-top:4px}
+.hero-t .date{display:inline-block;margin-top:14px;font:400 20px/1 var(--en);border:1.5px solid #d6b35a;padding:8px 12px;border-radius:4px;color:#f2dc9a}
+.hero-art{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 20px 20px}
+.days div{border:1px solid #d6b35a66;border-radius:6px;padding:7px 4px;text-align:center;background:#ffffff0d}
+.days b{display:block;font:400 13px/1 var(--en);color:#d6b35a}
+.days span{display:block;font-weight:700;font-size:17px;margin-top:4px}
+.days small{font-size:12px;opacity:.8}
+@media(min-width:900px){.hero{grid-template-columns:1.2fr 1fr;align-items:center}.hero-art{grid-column:1/-1}.days{padding:20px}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.stat{padding:14px 14px 12px}
+.stat small{display:block;color:var(--mute);font-size:13px}
+.stat b{display:block;font:400 40px/1.05 var(--en);color:var(--green);margin-top:4px}
+.stat b i{font-style:normal;font-size:18px;color:var(--mute);margin-left:2px}
+.stat.yy b{color:var(--yy)}.stat.tl b{color:var(--tl)}
+.stat.pct{grid-column:1/-1}
+.bar{height:12px;border-radius:6px;background:light-dark(#e6dbc0,#26372d);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--forest),#3f7a57);border-radius:6px}
+@media(min-width:700px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat.pct{grid-column:auto/span 4}}
+.ov-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:900px){.ov-grid{grid-template-columns:1.6fr 1fr}}
+.panel{padding:16px}
+.panel h3{font:700 19px/1.2 var(--zhs);color:var(--green);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.mini{width:100%;border-collapse:collapse;font-size:15px}
+.mini td,.mini th{padding:9px 6px;border-bottom:1px dashed var(--line);text-align:left;vertical-align:top}
+.mini th{font-weight:700;white-space:nowrap;color:var(--brown);width:4.8em}
+.mini td.no{color:var(--mute)}
+.mini small{color:var(--mute);font-size:12px;display:block}
+.dl-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0;padding:8px 10px;border-left:3px solid var(--gold);background:light-dark(#f4ead2,#1f3027)}
+</style>
+<section id="v-overview" hidden>
+  <div class="hero">
+    <div class="hero-t">
+      <div class="en">Christmas Hunter Camp</div>
+      <div class="zh">聖誕老獵人露營餐食管理所</div>
+      <div class="tag">A Christmas Feast in the Wild.</div>
+      <div class="date">2026.12.24 — 12.27</div>
+    </div>
+    <img class="hero-art" src="cover.jpg" width="1600" height="900" alt="老獵人聖誕森林營地插畫：聖誕老人坐在帳篷前喝熱飲，營火吊鍋、提燈、雪山與鹿">
+    <div class="days" id="days"></div>
+  </div>
+
+  <div class="stats" id="stats"></div>
+
+  <div class="ov-grid">
+    <div class="card panel">
+      <h3>四天菜單一覽</h3>
+      <table class="mini" id="menuTable"></table>
+      <div class="dl-row"><a class="btn solid" href="#plan">前往餐食規劃</a><a class="btn" href="#shop">查看採購清單</a></div>
+    </div>
+    <div class="card panel">
+      <h3>資料保存與備份</h3>
+      <div id="saveInfo" class="muted" style="font-size:14px"></div>
+      <div class="dl-row">
+        <button class="btn solid" data-act="export">匯出備份</button>
+        <button class="btn" data-act="import">匯入備份</button>
+        <button class="btn danger" data-act="clearAll">清空紀錄</button>
+      </div>
+      <input type="file" id="importFile" accept=".json,application/json" hidden>
+      <p class="note" id="syncNote">登入 Claude 並被邀請為「編輯者」的人，打開這個連結就會看到同一份清單，任何人修改都會即時同步。每台裝置也會留一份本機副本；若雲端暫時連不上，畫面會提示。建議出發前再「匯出備份」留一份檔案。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 餐食規劃 ===== -->
+<style>
+.plan{display:grid;gap:14px}
+.dayc{overflow:hidden}
+.dayc-h{background:var(--forest);color:var(--cream);padding:10px 14px;display:flex;align-items:baseline;gap:10px}
+.dayc-h b{font:400 15px/1 var(--en);color:#d6b35a;letter-spacing:.04em}
+.dayc-h span{font-weight:700;font-size:19px}
+.dayc-h small{opacity:.8;font-size:13px;margin-left:auto}
+.slots{display:grid;grid-template-columns:minmax(0,1fr)}
+.slot{padding:12px 14px;border-top:1px dashed var(--line)}
+.slot:first-child{border-top:0}
+.slot-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.slot-h h4{margin:0;font:700 16px/1 var(--zhs);color:var(--brown)}
+.slot-h svg{width:20px;height:20px;color:var(--gold)}
+.dish{display:block;width:100%;text-align:left;background:light-dark(#fffdf6,#203229);border:1px solid var(--line);border-left:4px solid var(--wineb);border-radius:8px;padding:10px 12px;margin-bottom:8px;min-height:48px}
+.dish b{font-size:16px;display:block}
+.dish .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:5px;font-size:13px;color:var(--mute)}
+.dish .nt{font-size:13px;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
+.slot-a{display:grid;grid-template-columns:1fr auto;gap:8px}
+.add{min-height:46px;border:1.5px dashed var(--green);border-radius:8px;background:transparent;color:var(--green);font-weight:700;font-size:15px}
+.add2{min-height:46px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);font-size:14px;padding:0 12px}
+@media(min-width:900px){
+  .plan{gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+  .plan-head{display:grid!important}
+  .dayc{display:grid;grid-template-columns:150px repeat(3,minmax(0,1fr));border:0;border-radius:0;border-top:1px solid var(--line);box-shadow:none}
+  .dayc-h{flex-direction:column;align-items:flex-start;gap:4px}
+  .dayc-h small{margin-left:0}
+  .slots{display:contents}
+  .slot{border-top:0;border-left:1px dashed var(--line)}
+  .slot-h{display:none}
+}
+.plan-head{display:none;grid-template-columns:150px repeat(3,minmax(0,1fr));background:light-dark(#efe3c6,#203229);font:700 16px/1 var(--zhs);color:var(--brown)}
+.plan-head div{padding:12px 14px;border-left:1px dashed var(--line)}
+.plan-head div:first-child{border-left:0}
+</style>
+<section id="v-plan" hidden>
+  <div class="sec-h">
+    <div><h2><span>Camp Menu</span>餐食規劃</h2><p>點「新增料理」快速輸入；點已加入的料理可編輯名稱、備註、食材與採購人。</p></div>
+    <a class="btn" href="#recipes">瀏覽料理食譜</a>
+  </div>
+  <div class="plan" id="plan"></div>
+</section>
+
+<!-- ===== 採購清單 ===== -->
+<style>
+.shop-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.chip .c{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:10px;background:light-dark(#ece1c6,#2c4035);color:var(--ink);font-size:13px}
+.chip[aria-pressed=true] .c{background:#ffffff2a;color:inherit}
+.dup{padding:12px 14px;margin-bottom:14px;border-color:var(--gold);background:light-dark(#fbf1d6,#2a2a1a)}
+.dup h4{margin:0 0 6px;font:700 15px/1.3 var(--zh);color:var(--brown)}
+.dup ul{margin:0;padding-left:18px;font-size:14px}
+.dup p{margin:6px 0 0;font-size:13px;color:var(--mute)}
+.blist{display:grid;gap:16px}
+@media(min-width:900px){.blist.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.bgrp-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.bgrp-h h3{font:700 20px/1 var(--zhs)}
+.bgrp-h.YY h3{color:var(--yy)}.bgrp-h.TL h3{color:var(--tl)}
+.bgrp-h small{margin-left:auto;color:var(--mute);font-size:14px}
+.bgrp-h small b{color:var(--wine);font-size:17px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 10px 8px 6px;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.ck{display:flex;align-items:center;justify-content:center;width:48px;height:48px;cursor:pointer}
+.ck input{appearance:none;-webkit-appearance:none;width:28px;height:28px;margin:0;border:2px solid var(--brown);border-radius:6px;background:var(--paper);display:grid;place-items:center;cursor:pointer}
+.ck input:checked{background:var(--forest);border-color:var(--forest)}
+.ck input:checked::after{content:"";width:8px;height:15px;border:solid #f6eedb;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.it-main{cursor:pointer}
+.it-main b{font-size:16px;overflow-wrap:anywhere}
+.it-main .q{color:var(--brown);font-weight:700;margin-left:6px;font-size:15px}
+.it-main .u{display:block;font-size:13px;color:var(--mute);margin-top:2px;overflow-wrap:anywhere}
+.it-main .dp{font-size:12px;color:var(--gold);font-weight:700;margin-left:4px}
+.item.done .it-main b,.item.done .it-main .q{text-decoration:line-through;text-decoration-color:var(--wine);color:var(--mute)}
+.item.done{background:light-dark(#f2ead6,#15201b)}
+.it-act{display:flex;gap:6px}
+.swap{min-width:52px;min-height:44px;border-radius:8px;border:1.5px solid currentColor;background:transparent;font-weight:700;font-size:14px}
+.swap.YY{color:var(--yy)}.swap.TL{color:var(--tl)}
+.togg{display:flex;align-items:center;gap:8px;font-size:14px;min-height:44px;cursor:pointer}
+.togg input{width:20px;height:20px;accent-color:var(--forest)}
+</style>
+<section id="v-shop" hidden>
+  <div class="sec-h">
+    <div><h2><span>Provisions List</span>採購清單</h2><p>自動彙整所有料理的食材。點食材名稱可修改，點 YY／TL 可切換購買人。</p></div>
+    <button class="btn wine" data-act="newItem">＋ 臨時採購項目</button>
+  </div>
+  <div class="shop-top">
+    <div class="chips" id="shopFilter"></div>
+    <label class="togg"><input type="checkbox" id="hideDone"> 隱藏已購買</label>
+  </div>
+  <div id="dupBox"></div>
+  <div class="blist" id="blist"></div>
+</section>
+
+<!-- ===== 料理食譜 ===== -->
+<style>
+.rf{display:grid;gap:10px}
+.rf .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}.rf .chip{flex:none}
+.rc-b .tm span.k{background:transparent;border:1px solid var(--gold);color:var(--brown);font-weight:700}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
+@media(min-width:640px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){.rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.rc{overflow:hidden;display:flex;flex-direction:column}
+.rc svg{display:block;width:100%;height:auto;background:light-dark(#efe3c6,#203229);border-bottom:1px solid var(--line)}
+.rc-b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.rc-b h3{font:700 19px/1.25 var(--zhs);color:var(--green)}
+.rc-b .tm{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.rc-b .tm span{background:light-dark(#efe3c6,#26372d);border-radius:4px;padding:3px 8px}
+.rc-b .tm span.t{background:var(--forest);color:var(--cream)}
+.adv{font-size:13px;color:var(--wine);border-left:3px solid var(--wine);padding:4px 8px;background:light-dark(#f8e7e4,#2c1c1f)}
+.tip{font-size:13px;color:var(--mute)}
+.rc details{border-top:1px dashed var(--line);padding-top:8px}
+.rc summary{cursor:pointer;font-weight:700;color:var(--brown);min-height:36px;display:flex;align-items:center}
+.rc h5{margin:10px 0 4px;font-size:14px;color:var(--green)}
+.rc ul,.rc ol{margin:0;padding-left:20px;font-size:14px}
+.rc li{margin:2px 0}
+.rc .foot{margin-top:auto;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:6px}
+.rc .foot small{color:var(--mute);font-size:13px}
+</style>
+<section id="v-recipes" hidden>
+  <div class="sec-h">
+    <div><h2><span>Field Recipes</span>料理食譜目錄</h2><p>聖誕經典、歐洲在地與創意露營料理，台灣都買得到食材，卡式爐、平底鍋、小湯鍋就能完成。時間分成「前置」與「烹煮」，需提前解凍的會特別標示。</p></div>
+  </div>
+  <div class="rf"><input class="inp" id="recQ" type="search" placeholder="搜尋料理、食材或國家，例如：蝦、起司、西班牙" aria-label="搜尋食譜"><div class="chips" id="recFilter"></div><div class="chips" id="styleFilter"></div><p class="muted" id="recCount" style="margin:0;font-size:14px"></p></div>
+  <div class="rgrid" id="rgrid"></div>
+</section>
+
+</main>
+
+<nav class="bnav" aria-label="主要導覽">
+  <a href="#overview" data-nav="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l6 9h-3l4 6H5l4-6H6z"/><path d="M12 18v3"/></svg>總覽</a>
+  <a href="#plan" data-nav="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>餐食規劃</a>
+  <a href="#shop" data-nav="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/><path d="M9 13l2 2 4-4"/></svg>採購清單<span class="n" id="navCount" hidden></span></a>
+  <a href="#recipes" data-nav="recipes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h15a3 3 0 01-3 6H7a4 4 0 01-4-4z"/><path d="M18 13l3-2M9 4c-1 2 1 3 0 5M13 4c-1 2 1 3 0 5"/></svg>料理食譜</a>
+</nav>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:#0a120ecc;display:flex;align-items:flex-end;justify-content:center}
+@media(min-width:700px){.ov{align-items:center;padding:20px}}
+.sh{background:var(--paper);width:100%;max-width:560px;max-height:92vh;max-height:92dvh;overflow:auto;border-radius:16px 16px 0 0;border-top:4px double var(--gold);padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.sh{border-radius:14px;border:3px double var(--gold)}}
+.sh-h{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.sh-h h3{font:700 20px/1.25 var(--zhs);color:var(--green);flex:1}
+.sh-h small{display:block;font:400 13px/1.3 var(--zh);color:var(--mute);margin-top:3px}
+.x{width:44px;height:44px;border:0;background:transparent;font-size:26px;line-height:1;color:var(--mute);flex:none}
+.fld{display:block;margin-bottom:12px}
+.fld>span{display:block;font-size:14px;font-weight:700;color:var(--brown);margin-bottom:5px}
+.inp{width:100%;min-height:48px;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:light-dark(#fff,#0f1813)}
+textarea.inp{min-height:70px;resize:vertical}
+.inp:focus{border-color:var(--green);outline:none;box-shadow:0 0 0 3px light-dark(#1f3d2e22,#8fc0a033)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ing{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto auto;gap:6px;align-items:center;margin-bottom:8px}
+.ing .inp{min-height:46px;padding:8px 10px}
+.del{width:40px;height:44px;border:0;background:transparent;color:var(--wine);font-size:22px}
+.ing-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.ing-h b{color:var(--brown);font-size:14px}
+.sh-f{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;justify-content:flex-end}
+.sh-f .sp{flex:1}
+.pick{display:grid;gap:8px}
+.pick button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:light-dark(#fffdf6,#203229)}
+.pick small{color:var(--mute);font-size:13px;white-space:nowrap}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:500;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--forest)}
+.json{width:100%;min-height:200px;font:13px/1.4 ui-monospace,Menlo,monospace}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:var(--forest);color:var(--cream);padding:10px 16px;border-radius:8px;border:1px solid var(--gold);font-size:15px;max-width:calc(100% - 32px);box-shadow:0 6px 20px #0005}
+@media(min-width:900px){.toast{bottom:28px}}
+</style>
+<div class="ov" id="ov" hidden><div class="sh" id="sh" role="dialog" aria-modal="true" aria-labelledby="shTitle"></div></div>
+<div class="ov" id="ask" hidden style="z-index:55"><div class="sh" id="askBox" role="alertdialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" hidden role="status"></div>
+
+<script src="firebase-config.js"></script>
+<script>
+{
+const KEY='xmasHunterCamp_v1';
+const DAYS=[{k:'1224',d:'12/24',w:'週四',n:1},{k:'1225',d:'12/25',w:'週五',n:2},{k:'1226',d:'12/26',w:'週六',n:3},{k:'1227',d:'12/27',w:'週日',n:4}];
+const SLOTS=[{k:'b',t:'早餐'},{k:'l',t:'午餐'},{k:'d',t:'晚餐'}];
+const SLOT_ICON={b:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="14" r="4"/><path d="M12 4v3M4 14H2M22 14h-2M5.6 7.6l2 2M18.4 7.6l-2 2M3 20h18"/></svg>',l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 100 18M12 7v5l3 2"/></svg>',d:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 21h10M12 17c-4 0-5-3-4-6 1 2 2 2 2 0 0-3 2-5 4-7 0 3 3 4 3 8 0 3-2 5-5 5z"/></svg>'};
+const BUYERS=['YY','TL'];
+
+const RECIPES=[
+{id:'r1',name:'聖誕火腿起司蛋吐司',slot:'b',prep:2,cook:8,v:'pan',f:[['sq','#e0b25e',2],['ham','#e79a9a',2],['chz','#f3cf4f',2]],
+ ing:[['吐司','4 片'],['火腿片','4 片'],['起司片','4 片'],['雞蛋','2 顆'],['奶油','1 小塊']],
+ steps:['雞蛋打散成蛋液。','吐司單面沾上蛋液。','平底鍋放奶油以小火加熱，放入吐司（沾蛋面朝下），鋪上火腿與起司，再蓋上另一片吐司。','每面煎 2～3 分鐘至金黃、起司融化。','對切後趁熱上桌。'],
+ tools:['卡式爐','平底鍋','鍋鏟','碗與筷子']},
+{id:'r2',name:'奶油香煎薯餅蛋',slot:'b',prep:1,cook:10,v:'pan',f:[['hb','#d79a3e',3],['egg','#fff',2]],
+ tip:'薯餅可直接從冷凍狀態下鍋，請放保冷箱保存；退冰後容易散開。',
+ ing:[['冷凍薯餅','4 片'],['雞蛋','3 顆'],['奶油','1 小塊'],['鹽與黑胡椒','少許'],['番茄醬','適量']],
+ steps:['平底鍋放奶油以中小火加熱。','放入冷凍薯餅，每面煎 4 分鐘至金黃酥脆，移到盤子。','同一鍋打入雞蛋，煎成荷包蛋。','撒鹽與黑胡椒，搭配番茄醬上桌。'],
+ tools:['卡式爐','平底鍋','鍋鏟']},
+{id:'r3',name:'德式香腸炒蛋',slot:'b',prep:3,cook:7,v:'pan',f:[['saus','#b5553a',3],['scr','#f6d55c',5]],
+ ing:[['德式香腸','3 條'],['雞蛋','4 顆'],['洋蔥','半顆'],['奶油','1 小塊'],['黑胡椒','少許']],
+ steps:['香腸斜切片，洋蔥切丁，雞蛋打散。','奶油熱鍋，炒香洋蔥約 2 分鐘。','加入香腸煎到表面微焦。','倒入蛋液，用鍋鏟輕推至半熟凝固，撒黑胡椒即可。'],
+ tools:['卡式爐','平底鍋','鍋鏟','刀與砧板']},
+{id:'r4',name:'肉桂蘋果優格杯',slot:'b',prep:3,cook:5,v:'cup',f:[],
+ ing:[['蘋果','1 顆'],['原味優格','400 克'],['肉桂粉','少許'],['蜂蜜','適量'],['穀麥脆片','1 小包'],['奶油','1 小塊']],
+ steps:['蘋果切小丁。','小平底鍋放奶油，加入蘋果丁與少許蜂蜜炒 4～5 分鐘至微軟。','撒上肉桂粉拌勻。','杯中依序放優格、肉桂蘋果、穀麥脆片，淋一點蜂蜜。'],
+ tools:['卡式爐','小平底鍋','刀與砧板','杯子或碗']},
+{id:'r5',name:'聖誕奶油蒜香蝦',slot:'l',prep:3,cook:6,v:'pan',f:[['shr','#f08a5d',6],['leaf','#5e8c4a',4]],
+ adv:'冷凍蝦需先解凍：連密封袋泡冷水約 20～30 分鐘，或前一晚移到保冷箱退冰。表列時間不含解凍。',
+ ing:[['冷凍去殼蝦仁','300 克'],['蒜頭','5 瓣'],['奶油','30 克'],['乾燥巴西里','少許'],['檸檬','半顆'],['法國麵包','1 條']],
+ steps:['蝦仁瀝乾水分，蒜頭切末。','奶油以中小火融化，放入蒜末炒香約 1 分鐘。','加入蝦仁，每面煎 1～2 分鐘至轉紅捲曲。','擠上檸檬汁、撒巴西里，搭配切片法國麵包沾醬。'],
+ tools:['卡式爐','平底鍋','鍋鏟','刀與砧板']},
+{id:'r6',name:'番茄起司炒蛋',slot:'l',prep:4,cook:6,v:'pan',f:[['tom','#d8432f',5],['scr','#f6d55c',4]],
+ ing:[['牛番茄','2 顆'],['雞蛋','4 顆'],['起司絲','1 把'],['青蔥','1 支'],['鹽與糖','少許'],['沙拉油','1 大匙']],
+ steps:['番茄切塊，青蔥切段，雞蛋打散。','熱油先將蛋炒至半熟，盛起。','同鍋炒番茄 2～3 分鐘出汁，加少許鹽與糖。','倒回炒蛋拌勻，撒上起司絲與蔥，蓋鍋蓋 30 秒讓起司融化。'],
+ tools:['卡式爐','平底鍋','鍋蓋','鍋鏟','刀與砧板']},
+{id:'r7',name:'奶油玉米濃湯',slot:'l',prep:2,cook:8,v:'pot',f:[['soup','#f2c94c']],
+ ing:[['玉米醬罐頭','1 罐'],['玉米粒罐頭','1 小罐'],['牛奶','300 毫升'],['火腿丁','50 克'],['奶油','1 小塊'],['鹽與黑胡椒','少許']],
+ steps:['小湯鍋放奶油，炒香火腿丁約 1 分鐘。','倒入玉米醬、瀝乾的玉米粒與牛奶。','中小火邊攪拌邊加熱約 5 分鐘，不要大滾。','以鹽與黑胡椒調味即可。'],
+ tools:['卡式爐','小湯鍋','湯勺','開罐器']},
+{id:'r8',name:'香蒜起司熱壓吐司',slot:'l',prep:3,cook:7,v:'pan',f:[['sq','#d9a24f',2],['chz','#f3cf4f',2]],
+ ing:[['吐司','4 片'],['起司片','4 片'],['奶油','2 小塊'],['蒜泥或蒜粉','少許'],['乾燥巴西里','少許']],
+ steps:['奶油與蒜泥拌勻，抹在吐司外側。','兩片吐司中間夾兩片起司。','放入平底鍋或熱壓吐司夾，以小火每面壓煎 3 分鐘。','表面金黃、起司牽絲即可，撒巴西里。'],
+ tools:['卡式爐','平底鍋或熱壓吐司夾','鍋鏟']},
+{id:'r9',name:'迷迭香香煎雞肉',slot:'d',prep:3,cook:12,v:'pan',f:[['chk','#c98a45',2],['leaf','#4f7a3e',5]],
+ adv:'雞腿排需完全解凍：前一晚放冷藏或保冷箱退冰。想更入味可在家先醃好密封帶出門，醃製時間不算在上桌時間內。',
+ ing:[['去骨雞腿排','2 片'],['新鮮迷迭香','2 枝'],['蒜頭','3 瓣'],['橄欖油','1 大匙'],['鹽與黑胡椒','少許'],['檸檬','半顆']],
+ steps:['雞腿排擦乾，兩面撒鹽與黑胡椒，蒜頭拍扁。','冷鍋放橄欖油，雞皮朝下以中火煎 6～7 分鐘至皮脆。','翻面加入蒜頭與迷迭香，蓋鍋蓋再煎 4～5 分鐘至熟透。','起鍋靜置 1 分鐘，切塊擠檸檬汁。'],
+ tools:['卡式爐','平底鍋','鍋蓋','夾子','刀與砧板']},
+{id:'r10',name:'德式香腸彩椒炒鍋',slot:'d',prep:5,cook:8,v:'pan',f:[['saus','#a9473a',4],['pep','#e0472f',3],['pep','#f1b82f',3]],
+ ing:[['德式香腸','4 條'],['紅甜椒','1 顆'],['黃甜椒','1 顆'],['洋蔥','1 顆'],['橄欖油','1 大匙'],['黃芥末醬','適量'],['黑胡椒','少許']],
+ steps:['香腸斜切，甜椒與洋蔥切條。','熱油先煎香腸 3 分鐘至上色。','加入洋蔥與甜椒拌炒 4～5 分鐘至軟。','撒黑胡椒，搭配黃芥末醬上桌。'],
+ tools:['卡式爐','平底鍋','鍋鏟','刀與砧板']},
+{id:'r11',name:'聖誕番茄起司小點',slot:'d',prep:8,cook:0,v:'board',f:[],snack:true,
+ tip:'不需開火，紅白綠正好是聖誕色。',
+ ing:[['小番茄','1 盒'],['莫札瑞拉起司球','1 盒'],['羅勒葉','1 小把'],['橄欖油','少許'],['巴薩米克醋','少許'],['蘇打餅乾','1 包']],
+ steps:['小番茄洗淨對切，起司球瀝乾。','用牙籤依序串起番茄、羅勒葉、起司球。','排盤後淋橄欖油與巴薩米克醋。','可放在蘇打餅乾上一口享用。'],
+ tools:['刀與砧板','盤子','牙籤']},
+{id:'r12',name:'棉花糖熱可可',slot:'d',prep:1,cook:6,v:'mug',f:[],snack:true,mm:true,
+ ing:[['可可粉或即溶可可','4 包'],['牛奶','600 毫升'],['棉花糖','1 包'],['肉桂粉','少許（可省略）']],
+ steps:['小湯鍋倒入牛奶，以小火加熱約 5 分鐘至冒小泡，不要煮滾。','加入可可粉攪拌至完全溶解。','倒入杯中，放上棉花糖。','喜歡的話撒一點肉桂粉。'],
+ tools:['卡式爐','小湯鍋','湯勺','杯子']}
+,
+/* ===== 歐洲在地 ===== */
+{id:'e1',cat:'eu',origin:'西班牙',name:'西班牙蒜味橄欖油蝦',slot:'l',prep:3,cook:5,v:'pan',f:[['shr','#f08a5d',5],['ring','#f3d08a',4],['leaf','#5e8c4a',3]],
+ adv:'冷凍蝦需先解凍：連密封袋泡冷水約 20～30 分鐘，或前一晚移到保冷箱退冰。表列時間不含解凍。',
+ ing:[['冷凍去殼蝦仁','250 克'],['蒜頭','6 瓣'],['橄欖油','5 大匙'],['乾辣椒','1 根'],['乾燥巴西里','少許'],['法國麵包','1 條'],['鹽','少許']],
+ steps:['蒜頭切片、乾辣椒剪段，蝦仁擦乾撒少許鹽。','鍋中倒入橄欖油，放蒜片與辣椒，小火慢慢加熱約 2 分鐘至蒜片微金。','放入蝦仁煮 2～3 分鐘至轉紅捲曲。','撒巴西里，連油一起上桌，用麵包沾著蒜香油吃。'],
+ tools:['卡式爐','小平底鍋','刀與砧板']},
+{id:'e2',cat:'eu',origin:'西班牙',name:'西班牙馬鈴薯烘蛋',slot:'b',prep:3,cook:10,v:'pan',f:[['cake','#f1c75b',1],['pota','#f3d48a',4]],
+ adv:'馬鈴薯需先在家切薄片，蒸熟或微波 5～6 分鐘後裝盒帶去；現場生煎要 25 分鐘以上。',
+ ing:[['馬鈴薯','2 顆'],['雞蛋','4 顆'],['洋蔥','半顆'],['橄欖油','2 大匙'],['鹽','少許']],
+ steps:['洋蔥切絲，雞蛋打散加少許鹽。','平底鍋熱油，炒洋蔥 2 分鐘，加入熟馬鈴薯片拌炒 2 分鐘。','倒入蛋液，蓋鍋蓋小火燜 4～5 分鐘至表面凝固。','用盤子蓋住鍋子翻面，滑回鍋中再煎 1～2 分鐘，切片上桌。'],
+ tools:['卡式爐','平底鍋','鍋蓋','盤子','刀與砧板']},
+{id:'e3',cat:'eu',origin:'法國',name:'法式火腿起司熱三明治',slot:'b',prep:3,cook:7,v:'pan',f:[['sq','#e0b25e',2],['ham','#e79a9a',2],['chz','#f3cf4f',2]],
+ ing:[['吐司','4 片'],['火腿片','2 片'],['起司絲','1 把'],['牛奶','3 大匙'],['奶油','1 小塊'],['黃芥末醬','少許']],
+ steps:['取一半起司絲加牛奶拌成濃稠起司醬。','吐司內側抹薄薄一層黃芥末醬，夾入火腿與起司醬。','奶油熱鍋，小火每面煎 3 分鐘。','最後在表面撒剩下的起司絲，蓋鍋蓋 1 分鐘讓起司融化，對切上桌。'],
+ tools:['卡式爐','平底鍋','鍋蓋','鍋鏟']},
+{id:'e4',cat:'eu',origin:'法國',name:'法式肉桂吐司佐楓糖',slot:'b',prep:3,cook:7,v:'pan',f:[['sq','#d99a4a',3],['dot','#7a4a20',6]],
+ ing:[['吐司','4 片'],['雞蛋','2 顆'],['牛奶','100 毫升'],['砂糖','1 大匙'],['肉桂粉','少許'],['奶油','1 小塊'],['楓糖漿','適量']],
+ steps:['雞蛋、牛奶、砂糖、肉桂粉拌勻成蛋奶液。','吐司兩面浸入蛋奶液約 30 秒。','奶油熱鍋，小火每面煎 3 分鐘至金黃。','淋上楓糖漿趁熱上桌。'],
+ tools:['卡式爐','平底鍋','鍋鏟','淺盤']},
+{id:'e5',cat:'eu',origin:'義大利',name:'義大利番茄香料烤麵包',slot:'d',snack:true,prep:6,cook:4,v:'board',f:[['sq','#d9a24f',3],['dot','#d23a2c',10],['leaf','#4f8a3e',5]],
+ ing:[['法國麵包','1 條'],['小番茄','1 盒'],['蒜頭','1 瓣'],['羅勒葉','1 小把'],['橄欖油','2 大匙'],['鹽','少許']],
+ steps:['小番茄切丁，加橄欖油、鹽與撕碎的羅勒拌勻。','法國麵包斜切片，放入乾鍋每面烘 1～2 分鐘至酥脆。','蒜頭切半，在熱麵包表面抹一抹。','鋪上番茄丁即可。'],
+ tools:['卡式爐','平底鍋','刀與砧板','碗']},
+{id:'e6',cat:'eu',origin:'義大利',name:'義式番茄燉蛋',slot:'l',prep:2,cook:9,v:'pan',f:[['dot','#c8321f',16],['egg','#fff',3],['leaf','#4f8a3e',3]],
+ ing:[['番茄罐頭','1 罐'],['雞蛋','4 顆'],['蒜頭','2 瓣'],['洋蔥','半顆'],['橄欖油','1 大匙'],['起司粉','少許'],['法國麵包','1 條'],['鹽與黑胡椒','少許']],
+ steps:['蒜頭、洋蔥切末，用橄欖油炒香 2 分鐘。','倒入番茄罐頭煮滾 3 分鐘，加鹽與黑胡椒調味。','用湯匙壓出 4 個凹洞，各打入一顆蛋，蓋鍋蓋小火燜 4 分鐘。','撒起司粉，配麵包沾醬吃。'],
+ tools:['卡式爐','平底鍋','鍋蓋','開罐器']},
+{id:'e7',cat:'eu',origin:'希臘',name:'希臘雞肉優格捲',slot:'l',prep:5,cook:4,v:'board',f:[['roll','#e7c98f',3],['ring','#9cc47a',3]],
+ ing:[['即食雞胸肉','2 包'],['墨西哥餅皮','4 張'],['原味優格','200 克'],['小黃瓜','1 條'],['蒜頭','1 瓣'],['牛番茄','1 顆'],['洋蔥','半顆'],['檸檬','半顆']],
+ steps:['小黃瓜刨絲擠乾，加優格、蒜泥、檸檬汁拌成優格醬。','番茄切片、洋蔥切細絲，雞胸肉撕成條。','雞肉放入平底鍋煎熱約 2 分鐘；餅皮乾鍋每面烘 30 秒。','餅皮抹醬，放雞肉與蔬菜捲起。'],
+ tools:['卡式爐','平底鍋','刨絲器','刀與砧板','碗']},
+{id:'e8',cat:'eu',origin:'德國',name:'德式培根煎馬鈴薯',slot:'d',prep:3,cook:10,v:'pan',f:[['pota','#f0c868',8],['saus','#c0705a',3],['leaf','#5e8c4a',3]],
+ adv:'馬鈴薯需先在家切塊，蒸熟或微波 6～8 分鐘後帶去；生馬鈴薯現場煎要 25 分鐘以上。',
+ ing:[['馬鈴薯','3 顆'],['培根','4 片'],['洋蔥','1 顆'],['奶油','1 小塊'],['鹽與黑胡椒','少許'],['乾燥巴西里','少許']],
+ steps:['培根切段、洋蔥切絲。','先乾煎培根 2 分鐘逼出油，加入洋蔥炒軟。','放入奶油與熟馬鈴薯塊，中火煎 5～6 分鐘，期間少翻動讓表面焦脆。','撒鹽、黑胡椒與巴西里。'],
+ tools:['卡式爐','平底鍋','鍋鏟','刀與砧板']},
+{id:'e9',cat:'eu',origin:'瑞士',name:'瑞士起司鍋（小鍋版）',slot:'d',prep:6,cook:8,v:'pot',f:[['soup','#f3d26a'],['dot','#c0392b',3],['dot','#b5553a',3]],
+ ing:[['起司絲','300 克'],['牛奶','150 毫升'],['玉米粉','1 大匙'],['蒜頭','1 瓣'],['法國麵包','1 條'],['德式香腸','2 條'],['小番茄','1 盒'],['白酒','50 毫升（可省略）']],
+ steps:['麵包切塊；香腸先在平底鍋煎熟後切段。','蒜頭切半抹在鍋內，倒入牛奶（與白酒）小火加熱。','起司絲拌玉米粉，分次加入鍋中，邊攪拌邊融化至滑順。','保持最小火，用長叉沾麵包、香腸、小番茄吃。'],
+ tools:['卡式爐','小湯鍋','平底鍋','長叉或竹籤']},
+{id:'e10',cat:'eu',origin:'英國',name:'英式焗豆吐司佐煎蛋',slot:'b',prep:1,cook:6,v:'pan',f:[['sq','#e0b25e',2],['bean','#d0622f',12],['egg','#fff',1]],
+ ing:[['茄汁焗豆罐頭','1 罐'],['吐司','4 片'],['雞蛋','2 顆'],['奶油','1 小塊'],['起司絲','少許'],['黑胡椒','少許']],
+ steps:['焗豆倒入小鍋，小火加熱 3 分鐘。','吐司放平底鍋乾煎至酥。','同鍋加奶油煎兩顆荷包蛋。','吐司上鋪焗豆與蛋，撒起司絲與黑胡椒。'],
+ tools:['卡式爐','平底鍋','小湯鍋','開罐器']},
+{id:'e11',cat:'eu',origin:'德國',name:'柏林咖哩香腸',slot:'l',prep:2,cook:7,v:'pan',f:[['saus','#a9473a',5],['dot','#c96a1f',10]],
+ ing:[['德式香腸','4 條'],['番茄醬','4 大匙'],['咖哩粉','1 小匙'],['洋蔥','半顆'],['砂糖','1 小匙'],['沙拉油','1 大匙'],['餐包','4 個']],
+ steps:['香腸斜切段，洋蔥切末。','熱油煎香腸 3 分鐘至上色，移到盤中。','同鍋炒洋蔥 1 分鐘，加番茄醬、砂糖、半份咖哩粉與 2 大匙水煮成醬。','醬淋在香腸上，撒上剩下的咖哩粉，配餐包吃。'],
+ tools:['卡式爐','平底鍋','鍋鏟','刀與砧板']},
+{id:'e12',cat:'eu',origin:'法國',name:'法式洋蔥湯（露營速成版）',slot:'d',prep:4,cook:16,v:'pot',f:[['soup','#b9762f'],['dot','#f3cf4f',8]],
+ tip:'正統做法要慢炒洋蔥 40 分鐘以上，這是約 20 分鐘的快速版，風味較清爽。',
+ ing:[['洋蔥','2 顆'],['奶油','30 克'],['牛肉高湯塊','1 塊'],['水','600 毫升'],['吐司','2 片'],['起司絲','1 把'],['黑胡椒','少許']],
+ steps:['洋蔥切細絲。','奶油融化後中火炒洋蔥 10 分鐘，炒到深褐色（可加 1 大匙水防焦）。','加水與高湯塊煮滾 5 分鐘。','吐司乾煎後鋪起司絲蓋鍋蓋融化，放在湯上，撒黑胡椒。'],
+ tools:['卡式爐','小湯鍋','平底鍋','刀與砧板']},
+{id:'e13',cat:'eu',origin:'義大利',name:'一鍋到底奶油蘑菇義大利麵',slot:'l',prep:4,cook:10,v:'pot',f:[['soup','#f2e2b8'],['dot','#8a5a3a',6],['dot','#d98c8c',4]],
+ tip:'請選包裝標示煮 5～6 分鐘的細麵，較省瓦斯。',
+ ing:[['義大利細麵','200 克'],['蘑菇','1 盒'],['培根','3 片'],['牛奶','400 毫升'],['水','300 毫升'],['起司粉','2 大匙'],['蒜頭','2 瓣'],['橄欖油','1 大匙'],['鹽與黑胡椒','少許']],
+ steps:['蘑菇切片、培根切段、蒜頭切末。','橄欖油熱鍋，炒培根、蒜末與蘑菇 3 分鐘。','加入牛奶與水煮滾，細麵折半下鍋，邊攪拌邊煮 6 分鐘至收汁。','撒起司粉、鹽與黑胡椒拌勻。'],
+ tools:['卡式爐','小湯鍋','湯勺或夾子','刀與砧板']},
+{id:'e14',cat:'eu',origin:'西班牙',name:'加泰隆尼亞番茄麵包',slot:'b',prep:5,cook:3,v:'board',f:[['sq','#d9a24f',2],['ham','#d4747a',3],['dot','#d23a2c',6]],
+ ing:[['法國麵包','1 條'],['牛番茄','2 顆'],['蒜頭','1 瓣'],['橄欖油','2 大匙'],['生火腿片','1 盒'],['鹽','少許']],
+ steps:['法國麵包對剖，放乾鍋烘 2～3 分鐘至酥脆。','蒜頭切半，在熱麵包上抹一抹。','番茄對切，切面直接在麵包上用力磨出番茄泥。','淋橄欖油、撒鹽，鋪上生火腿。'],
+ tools:['卡式爐','平底鍋','刀與砧板']},
+{id:'e15',cat:'eu',origin:'法國',name:'法式香蕉巧克力可麗餅',slot:'b',prep:4,cook:10,v:'pan',f:[['cake','#e9c27a',1],['ring','#f4e3a1',4],['dot','#5a3320',5]],
+ tip:'用鬆餅粉加多一點牛奶，調成像鮮奶油一樣稀的麵糊就能煎出薄餅。',
+ ing:[['鬆餅粉','150 克'],['雞蛋','1 顆'],['牛奶','250 毫升'],['香蕉','2 根'],['巧克力醬','適量'],['奶油','1 小塊']],
+ steps:['鬆餅粉、雞蛋、牛奶拌成稀麵糊。','平底鍋抹薄薄奶油，倒入一勺麵糊並轉動鍋子攤薄。','每面煎約 1 分鐘，抹巧克力醬、放香蕉片後對折。','重複煎完全部麵糊。'],
+ tools:['卡式爐','平底鍋','湯勺','碗']},
+{id:'e16',cat:'eu',origin:'丹麥',name:'北歐煙燻鮭魚開放三明治',slot:'l',prep:8,cook:0,v:'board',f:[['sq','#d9b071',2],['fish','#f08a6a',3],['ring','#b8d48a',3]],
+ tip:'不需開火。煙燻鮭魚要放保冷箱，開封後當天吃完。',
+ ing:[['煙燻鮭魚','1 包'],['奶油乳酪','1 小盒'],['吐司','4 片'],['小黃瓜','半條'],['紫洋蔥','半顆'],['檸檬','半顆'],['乾燥蒔蘿','少許']],
+ steps:['小黃瓜切薄片、紫洋蔥切細絲。','吐司抹上厚厚一層奶油乳酪。','鋪小黃瓜、煙燻鮭魚與洋蔥絲。','擠檸檬汁、撒蒔蘿即可。'],
+ tools:['刀與砧板','奶油刀','盤子']},
+{id:'e17',cat:'eu',origin:'葡萄牙',name:'伊比利香腸鷹嘴豆燉鍋',slot:'d',prep:3,cook:10,v:'pot',f:[['soup','#c4512a'],['dot','#e6c58a',10],['dot','#8a2f22',5]],
+ ing:[['德式香腸','3 條'],['鷹嘴豆罐頭','1 罐'],['番茄罐頭','1 罐'],['洋蔥','半顆'],['蒜頭','2 瓣'],['煙燻紅椒粉','1 小匙'],['橄欖油','1 大匙'],['鹽','少許']],
+ steps:['香腸切片，洋蔥、蒜頭切末。','橄欖油熱鍋，煎香腸 2 分鐘後加洋蔥蒜末炒香。','加入瀝乾的鷹嘴豆、番茄罐頭與煙燻紅椒粉。','小火煮 6～7 分鐘至濃稠，加鹽調味。'],
+ tools:['卡式爐','小湯鍋','開罐器','刀與砧板']},
+{id:'e18',cat:'eu',origin:'德國',name:'德式聖誕熱紅酒',slot:'d',snack:true,prep:3,cook:8,v:'mug',f:[['top','#6e1424'],['ring','#f0a030',1]],
+ tip:'酒精不會完全揮發，未成年與要開車的人請改喝熱蘋果肉桂飲。全程小火，不要煮滾。',
+ ing:[['紅酒','1 瓶'],['柳橙','1 顆'],['肉桂棒','2 根'],['丁香','5 粒（可省略）'],['砂糖','3 大匙']],
+ steps:['柳橙半顆切片，半顆擠汁。','所有材料放入小湯鍋。','小火加熱約 8 分鐘，冒熱氣但不要沸騰。','倒入杯中，放一片柳橙。'],
+ tools:['卡式爐','小湯鍋','湯勺','杯子']},
+{id:'e19',cat:'eu',origin:'匈牙利',name:'匈牙利紅椒牛肉湯（速成版）',slot:'d',prep:4,cook:10,v:'pot',f:[['soup','#a8361f'],['dot','#e0472f',6],['dot','#6b3a1e',6]],
+ adv:'冷凍牛肉片需前一晚放冷藏或保冷箱退冰。正統做法要燉 1.5 小時，這裡用薄肉片做快速版。',
+ ing:[['火鍋牛肉片','300 克'],['洋蔥','1 顆'],['紅甜椒','1 顆'],['番茄罐頭','1 罐'],['煙燻紅椒粉','1 大匙'],['牛肉高湯塊','1 塊'],['水','500 毫升'],['橄欖油','1 大匙']],
+ steps:['洋蔥、紅甜椒切丁。','橄欖油炒洋蔥甜椒 3 分鐘，加紅椒粉炒香 30 秒。','加入番茄罐頭、水與高湯塊煮滾 4 分鐘。','放入牛肉片煮 1～2 分鐘至變色即可。'],
+ tools:['卡式爐','小湯鍋','開罐器','刀與砧板']},
+{id:'e20',cat:'eu',origin:'義大利',name:'義大利蔬菜湯（速成版）',slot:'l',prep:3,cook:12,v:'pot',f:[['soup','#d0643a'],['dot','#6aa84f',8],['dot','#f1c040',6]],
+ ing:[['冷凍綜合蔬菜','300 克'],['番茄罐頭','1 罐'],['洋蔥','半顆'],['培根','2 片'],['小通心麵','80 克'],['雞湯塊','1 塊'],['水','700 毫升'],['起司粉','少許']],
+ steps:['洋蔥切丁、培根切段，下鍋炒香 2 分鐘。','加入番茄罐頭、水與雞湯塊煮滾。','放入小通心麵與冷凍蔬菜，煮 8 分鐘至麵熟。','盛碗撒起司粉。'],
+ tools:['卡式爐','小湯鍋','湯勺','開罐器']},
+{id:'e21',cat:'eu',origin:'瑞典',name:'瑞典肉丸佐奶油醬',slot:'d',prep:1,cook:12,v:'pan',f:[['ball','#8a5230',8],['dot','#b0223a',5]],
+ tip:'IKEA 可買到冷凍肉丸與越莓果醬。冷凍肉丸請放保冷箱保存。',
+ ing:[['冷凍瑞典肉丸','20 顆'],['動物性鮮奶油','150 毫升'],['牛肉高湯塊','半塊'],['奶油','1 小塊'],['越莓果醬','適量'],['黑胡椒','少許']],
+ steps:['奶油熱鍋，放入冷凍肉丸，加 3 大匙水蓋鍋蓋燜 5 分鐘。','開蓋翻動，煎 3 分鐘至表面上色、中心熱透。','倒入鮮奶油與高湯塊，小火煮 3 分鐘至濃稠。','撒黑胡椒，配越莓果醬吃。'],
+ tools:['卡式爐','平底鍋','鍋蓋','鍋鏟']},
+{id:'e22',cat:'eu',origin:'英國',name:'英式露營早餐盤',slot:'b',prep:2,cook:12,v:'pan',f:[['saus','#b5553a',2],['ham','#d98a7a',2],['egg','#fff',2],['bean','#d0622f',6],['mush','#a8794f',2]],
+ ing:[['德式香腸','2 條'],['培根','4 片'],['雞蛋','2 顆'],['茄汁焗豆罐頭','1 罐'],['小番茄','半盒'],['蘑菇','半盒'],['吐司','2 片']],
+ steps:['香腸與培根先下鍋煎 5 分鐘，推到鍋邊。','空出的位置煎蘑菇與小番茄 3 分鐘。','打入雞蛋煎荷包蛋；焗豆另用小鍋加熱。','吐司乾煎至酥，全部裝盤。'],
+ tools:['卡式爐','平底鍋','小湯鍋','開罐器']},
+{id:'e23',cat:'eu',origin:'法國',name:'法式蘑菇起司歐姆蛋',slot:'b',prep:3,cook:5,v:'pan',f:[['cake','#f6d55c',1],['mush','#a8794f',3],['chz','#f3cf4f',2]],
+ ing:[['雞蛋','3 顆'],['蘑菇','半盒'],['起司絲','1 把'],['奶油','1 小塊'],['牛奶','1 大匙'],['鹽與黑胡椒','少許']],
+ steps:['蘑菇切片，雞蛋加牛奶、鹽打散。','奶油熱鍋，炒蘑菇 2 分鐘後盛起。','倒入蛋液，用筷子快速畫圈攪拌至半熟。','鋪上蘑菇與起司，對折起鍋。'],
+ tools:['卡式爐','平底鍋','鍋鏟','碗與筷子']},
+/* ===== 創意露營 ===== */
+{id:'c1',cat:'cr',name:'營火香蕉巧克力棉花糖船',slot:'d',snack:true,prep:3,cook:7,v:'pan',f:[['roll','#f3d25a',2],['dot','#ffffff',6],['dot','#5a3320',5]],
+ ing:[['香蕉','3 根'],['棉花糖','1 包'],['巧克力豆','1 小包'],['鋁箔紙','1 捲']],
+ steps:['香蕉不剝皮，沿內側縱向劃開一刀。','開口塞入巧克力豆與棉花糖。','用鋁箔紙包好，放入平底鍋蓋鍋蓋小火 6～7 分鐘。','打開用湯匙挖著吃。'],
+ tools:['卡式爐','平底鍋','鍋蓋','湯匙']},
+{id:'c2',cat:'cr',name:'聖誕紅綠火腿炒飯',slot:'l',prep:4,cook:7,v:'pan',f:[['scr','#f6d55c',3],['dot','#6aa84f',10],['dot','#d8432f',6],['ham','#e79a9a',2]],
+ tip:'即食白飯可以直接倒進鍋中炒散，不需要微波。',
+ ing:[['即食白飯','2 盒'],['火腿片','4 片'],['雞蛋','2 顆'],['小番茄','半盒'],['冷凍毛豆仁','100 克'],['青蔥','1 支'],['醬油','1 大匙'],['沙拉油','1 大匙']],
+ steps:['火腿切丁、小番茄對切、青蔥切花。','熱油炒蛋至半熟，加入白飯炒散。','加入火腿、毛豆仁炒 3 分鐘。','放入小番茄，沿鍋邊淋醬油，撒蔥花拌勻。'],
+ tools:['卡式爐','平底鍋','鍋鏟','刀與砧板']},
+{id:'c3',cat:'cr',name:'雪花鬆餅佐莓果優格',slot:'b',prep:3,cook:10,v:'pan',f:[['cake','#e4b46a',2],['dot','#8a1f4a',6],['dot','#ffffff',8]],
+ ing:[['鬆餅粉','200 克'],['雞蛋','1 顆'],['牛奶','150 毫升'],['冷凍綜合莓果','1 包'],['原味優格','200 克'],['糖粉','少許'],['奶油','1 小塊']],
+ steps:['鬆餅粉、雞蛋、牛奶拌成麵糊。','平底鍋抹奶油，小火倒入麵糊，冒泡後翻面，每片約 3 分鐘。','鬆餅疊起，抹優格、放莓果。','用小濾網撒糖粉，像下了一場雪。'],
+ tools:['卡式爐','平底鍋','鍋鏟','碗','小濾網']},
+{id:'c4',cat:'cr',name:'起司火腿酥脆捲餅',slot:'l',prep:3,cook:6,v:'pan',f:[['roll','#e7c98f',2],['chz','#f3cf4f',3],['dot','#f1c040',6]],
+ ing:[['墨西哥餅皮','4 張'],['起司絲','2 把'],['火腿片','4 片'],['玉米粒罐頭','1 小罐'],['番茄醬','適量']],
+ steps:['餅皮一半鋪上起司絲、火腿與瀝乾的玉米粒。','另一半蓋上折成半月形。','乾鍋小火每面煎 2～3 分鐘至酥脆、起司融化。','切成三角形，沾番茄醬吃。'],
+ tools:['卡式爐','平底鍋','鍋鏟','開罐器']},
+{id:'c5',cat:'cr',name:'蜂蜜芥末香腸串',slot:'d',snack:true,prep:4,cook:7,v:'pan',f:[['saus','#a9473a',4],['pep','#e0472f',3],['ring','#efe0b0',3]],
+ ing:[['德式香腸','4 條'],['紅甜椒','1 顆'],['洋蔥','半顆'],['蜂蜜','2 大匙'],['黃芥末醬','2 大匙'],['竹籤','1 包'],['橄欖油','1 大匙']],
+ steps:['香腸切段，甜椒與洋蔥切塊，交錯串上竹籤。','蜂蜜與黃芥末醬拌勻成醬。','平底鍋熱油，中火煎香腸串 5 分鐘並翻面。','最後 1 分鐘刷上蜂蜜芥末醬，煎到微焦。'],
+ tools:['卡式爐','平底鍋','夾子','刀與砧板']},
+{id:'c6',cat:'cr',name:'蒜片骰子牛',slot:'d',prep:2,cook:7,v:'pan',f:[['meat','#7a3e22',8],['ring','#f3d08a',5]],
+ adv:'冷凍骰子牛需前一晚放冷藏或保冷箱退冰；買冷藏的可直接使用。',
+ ing:[['骰子牛','300 克'],['蒜頭','5 瓣'],['奶油','1 小塊'],['鹽與黑胡椒','少許'],['新鮮迷迭香','1 枝（可省略）']],
+ steps:['蒜頭切片，牛肉擦乾撒鹽與黑胡椒。','冷鍋放奶油與蒜片，小火煸至金黃後先撈起。','轉大火，放入牛肉每面煎 1 分鐘，翻滾到喜歡的熟度。','倒回蒜片與迷迭香拌勻即可。'],
+ tools:['卡式爐','平底鍋','夾子','刀與砧板']},
+{id:'c7',cat:'cr',name:'熱蘋果肉桂飲',slot:'d',snack:true,prep:2,cook:7,v:'mug',f:[['top','#c98a2e'],['ring','#f0a030',1]],
+ tip:'不含酒精，大人小孩都能喝。',
+ ing:[['蘋果汁','1 公升'],['柳橙','半顆'],['肉桂棒','1 根'],['蜂蜜','1 大匙']],
+ steps:['柳橙切片。','蘋果汁、柳橙片、肉桂棒放入小湯鍋。','小火加熱約 7 分鐘至冒熱氣。','加蜂蜜拌勻，倒入杯中。'],
+ tools:['卡式爐','小湯鍋','湯勺','杯子']},
+{id:'c8',cat:'cr',name:'平底鍋棉花糖夾心餅',slot:'d',snack:true,prep:2,cook:4,v:'pan',f:[['sq','#c9935a',4],['dot','#ffffff',6]],
+ ing:[['消化餅乾','1 包'],['片狀巧克力','1 大片'],['棉花糖','1 包']],
+ steps:['消化餅乾上放一小塊巧克力與一顆棉花糖。','排入平底鍋，蓋鍋蓋小火 3～4 分鐘。','棉花糖膨脹變軟後，蓋上另一片餅乾輕壓。','稍微放涼再吃，小心燙口。'],
+ tools:['卡式爐','平底鍋','鍋蓋','鍋鏟']},
+{id:'c9',cat:'cr',name:'牛奶起司拉麵（營地宵夜）',slot:'d',snack:true,prep:1,cook:6,v:'pot',f:[['soup','#f6e3b0'],['dot','#f3cf4f',6],['dot','#6aa84f',5]],
+ ing:[['泡麵','2 包'],['牛奶','400 毫升'],['水','200 毫升'],['起司片','2 片'],['雞蛋','2 顆'],['青蔥','1 支']],
+ steps:['牛奶與水倒入小湯鍋煮到冒小泡。','放入麵條與半包調味粉，煮 3 分鐘。','打入雞蛋，鋪上起司片，蓋鍋蓋燜 1 分鐘。','撒蔥花即可。'],
+ tools:['卡式爐','小湯鍋','鍋蓋','筷子']},
+{id:'c10',cat:'cr',name:'聖誕花圈沙拉',slot:'l',prep:8,cook:0,v:'board',f:[['leaf','#4f8a3e',14],['dot','#d23a2c',6],['dot','#fbf7ee',5],['dot','#9b1d3a',6]],
+ tip:'不需開火。生菜先在家洗好瀝乾，裝保鮮盒放保冷箱。',
+ ing:[['綜合生菜','1 包'],['小番茄','半盒'],['莫札瑞拉起司球','半盒'],['蔓越莓乾','1 小把'],['綜合堅果','1 小包'],['橄欖油','2 大匙'],['巴薩米克醋','1 大匙']],
+ steps:['小番茄對切，起司球瀝乾。','大盤子中間留空，生菜沿著圓圈排成花圈。','點綴小番茄、起司球、蔓越莓乾與堅果。','淋上橄欖油與巴薩米克醋。'],
+ tools:['刀與砧板','大盤子']},
+{id:'c11',cat:'cr',name:'奶油蒜香起司玉米',slot:'d',snack:true,prep:1,cook:4,v:'pan',f:[['dot','#f1c040',18],['leaf','#4f7a3e',3]],
+ ing:[['玉米粒罐頭','1 罐'],['奶油','1 小塊'],['蒜頭','1 瓣'],['起司粉','少許'],['黑胡椒','少許']],
+ steps:['玉米粒瀝乾，蒜頭切末。','奶油融化後炒香蒜末 30 秒。','加入玉米粒炒 3 分鐘至微焦。','撒起司粉與黑胡椒，分裝小杯。'],
+ tools:['卡式爐','平底鍋','開罐器','鍋鏟']}
+
+];
+RECIPES.forEach(r=>{r.cat=r.cat||'xm'});
+const CATS={xm:'聖誕經典',eu:'歐洲在地',cr:'創意露營'};
+
+/* ---------- 資料 ---------- */
+let S=load(), canStore=true, view='overview', shopF='all', recF='all', styF='all', DL=null;
+function blank(){return{v:1,dishes:[],items:[],savedAt:null}}
+function norm(o){
+  const out=blank();
+  if(!o||typeof o!=='object')return null;
+  if(!Array.isArray(o.dishes)||!Array.isArray(o.items))return null;
+  const dk=DAYS.map(d=>d.k),sk=SLOTS.map(s=>s.k);
+  out.dishes=o.dishes.filter(d=>d&&d.id&&dk.includes(d.day)&&sk.includes(d.slot)).map(d=>({id:String(d.id),name:String(d.name||'未命名料理'),note:String(d.note||''),day:d.day,slot:d.slot,recipeId:d.recipeId||null}));
+  const ids=new Set(out.dishes.map(d=>d.id));
+  out.items=o.items.filter(i=>i&&i.id).map(i=>({id:String(i.id),name:String(i.name||''),qty:String(i.qty||''),buyer:BUYERS.includes(i.buyer)?i.buyer:'YY',dishId:ids.has(i.dishId)?i.dishId:null,bought:!!i.bought}));
+  out.savedAt=o.savedAt||null;
+  return out;
+}
+function load(){try{const r=localStorage.getItem(KEY);if(r){const o=norm(JSON.parse(r));if(o)return o}}catch(e){}return blank()}
+function cacheLocal(){try{localStorage.setItem(KEY,JSON.stringify(S));canStore=true}catch(e){canStore=false}}
+function save(){
+  S.savedAt=new Date().toISOString();
+  cacheLocal();
+  if(cloud.mode==='cloud'&&cloud.ready&&!cloud.readOnly)push();
+  else if(cloud.mode==='connecting'&&!cloud.ready)cloud.dirty=true;
+  render();
+}
+
+/* ---------- 雲端同步（多支手機共用） ---------- */
+const COLS=['dishes','items'];
+const cloud={kind:'',mode:'connecting',db:null,ready:false,got:{dishes:null,items:null},synced:{dishes:new Map,items:new Map},pushing:false,again:false,held:{},dirty:false,readOnly:false,err:'',lastSync:null,timer:null,slow:false};
+const bodyOf=(col,o)=>col==='dishes'?{name:o.name,note:o.note,day:o.day,slot:o.slot,recipeId:o.recipeId||null}:{name:o.name,qty:o.qty,buyer:o.buyer,dishId:o.dishId||null,bought:!!o.bought};
+const fromDoc=(col,id,d)=>{d=d||{};if(col==='dishes'){if(!dayOf(d.day)||!slotOf(d.slot))return null;return{id,name:String(d.name||'未命名料理'),note:String(d.note||''),day:d.day,slot:d.slot,recipeId:d.recipeId||null}}
+  return{id,name:String(d.name||''),qty:String(d.qty||''),buyer:BUYERS.includes(d.buyer)?d.buyer:'YY',dishId:d.dishId?String(d.dishId):null,bought:!!d.bought}};
+async function push(){
+  if(cloud.pushing){cloud.again=true;return}
+  cloud.pushing=true;cloud.err='';render();
+  try{
+    do{cloud.again=false;
+      for(const col of COLS){
+        const cur=new Map(S[col].map(o=>[o.id,o])),syn=cloud.synced[col];
+        for(const [id,o] of cur){const b=bodyOf(col,o),j=JSON.stringify(b);if(syn.get(id)!==j){await cloud.db.doc(col+'/'+id).set(b);syn.set(id,j)}}
+        for(const id of [...syn.keys()])if(!cur.has(id)){await cloud.db.doc(col+'/'+id).delete();syn.delete(id)}
+      }
+    }while(cloud.again);
+    cloud.lastSync=new Date();
+  }catch(e){
+    const c=e&&e.code;
+    if(c==='invalid_argument'||c==='permission-denied'){cloud.readOnly=true;cloud.err=cloud.kind==='fb'?'雲端拒絕寫入，請檢查 Firestore 規則':'你目前只有檢視權限，修改不會同步';toast(cloud.err)}
+    else if(c==='quota_exceeded'){cloud.err='雲端空間已滿，無法再新增'}
+    else if(c==='revoked'){cloud.mode='local';cloud.err='已失去雲端連線，目前只存在本機'}
+    else{cloud.err='同步失敗，稍後自動重試';setTimeout(()=>{if(!cloud.pushing)push()},6000)}
+  }
+  cloud.pushing=false;
+  for(const col of COLS)if(cloud.held[col]){const sn=cloud.held[col];cloud.held[col]=null;applySnap(col,sn)}
+  render();
+}
+function applySnap(col,snap){
+  if(cloud.pushing){cloud.held[col]=snap;return}
+  const def=!snap.metadata.fromCache;
+  if(def&&!cloud.got[col])cloud.got[col]=snap;
+  if(!cloud.ready){
+    if(def&&cloud.got.dishes&&cloud.got.items)firstLoad();
+    return;
+  }
+  const list=[],syn=new Map();
+  snap.docs.forEach(d=>{const o=fromDoc(col,d.id,d.data());if(o){list.push(o);syn.set(d.id,JSON.stringify(bodyOf(col,o)))}});
+  S[col]=list;cloud.synced[col]=syn;cloud.lastSync=new Date();
+  cacheLocal();render();
+}
+async function firstLoad(){
+  clearTimeout(cloud.timer);cloud.slow=false;
+  const local=JSON.parse(JSON.stringify(S));
+  const cnt=COLS.reduce((n,c)=>n+cloud.got[c].size,0);
+  cloud.ready=true;
+  for(const col of COLS){const sn=cloud.got[col];cloud.got[col]=true;applySnap(col,sn)}
+  const localHas=local.dishes.length+local.items.length>0;
+  let asked=false;
+  try{asked=localStorage.getItem(KEY+'_cloud')==='1'}catch(e){}
+  if(localHas&&cnt===0&&(!asked||cloud.dirty)){
+    const r=await ask('上傳到共用清單？',`這台裝置上有 ${local.dishes.length} 道料理、${local.items.length} 項採購，雲端共用清單目前是空的。要把這些紀錄上傳，讓大家都看得到嗎？`,[{t:'先不要',v:'no'},{t:'上傳',v:'yes',cls:'solid'}]);
+    if(r==='yes'){S.dishes=local.dishes;S.items=local.items;save();toast('已上傳到共用清單')}
+  }else if(cloud.dirty&&cnt>0&&JSON.stringify(local.dishes)+JSON.stringify(local.items)!==JSON.stringify(S.dishes)+JSON.stringify(S.items)){
+    const r=await ask('要保留哪一份？','連上雲端之前，你在這台裝置做了修改，但共用清單也有別人的紀錄。',[{t:'使用共用清單',v:'cloud'},{t:'用這台裝置的覆蓋共用清單',v:'local',cls:'wine'}]);
+    if(r==='local'){S.dishes=local.dishes;S.items=local.items;save()}
+  }
+  cloud.dirty=false;
+  try{localStorage.setItem(KEY+'_cloud','1')}catch(e){}
+  render();
+}
+async function useFirebase(){
+  const cfg=window.CAMP_FIREBASE;
+  if(!cfg||!cfg.apiKey||/請貼上/.test(cfg.apiKey))return null;
+  const load=src=>new Promise((ok,no)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=no;document.head.appendChild(t)});
+  if(!window.firebase){const v='10.12.2';await load(`https://www.gstatic.com/firebasejs/${v}/firebase-app-compat.js`);await load(`https://www.gstatic.com/firebasejs/${v}/firebase-firestore-compat.js`)}
+  if(!firebase.apps.length)firebase.initializeApp(cfg);
+  const fs=firebase.firestore(),base='camps/'+String(window.CAMP_ID||'christmas-hunter-camp').replace(/[^\w-]/g,'');
+  return{collection:c=>fs.collection(base+'/'+c),doc:p=>fs.doc(base+'/'+p)};
+}
+async function startCloud(){
+  let db=null;
+  try{db=await useFirebase();if(db)cloud.kind='fb'}catch(e){cloud.err='無法載入雲端資料庫，請檢查網路'}
+  if(!db){try{db=await window.claude?.use?.('db');if(db)cloud.kind='claude'}catch(e){}}
+  if(!db){cloud.mode='local';render();return}
+  cloud.db=db;cloud.mode='cloud';
+  cloud.timer=setTimeout(()=>{cloud.slow=true;render()},10000);
+  for(const col of COLS){
+    try{db.collection(col).onSnapshot(sn=>applySnap(col,sn),e=>{clearTimeout(cloud.timer);cloud.slow=false;cloud.err=e&&e.code==='revoked'?'已失去雲端連線':'雲端連線中斷，請重新開啟頁面';if(!cloud.ready){cloud.mode='local'}render()})}
+    catch(e){cloud.mode='local'}
+  }
+  render();
+}
+function syncText(){
+  if(cloud.mode==='cloud'){
+    if(!cloud.ready)return cloud.slow?['暫時連不上雲端','warn']:['正在連線雲端…',''];
+    if(cloud.err)return[cloud.err,'warn'];
+    if(cloud.pushing)return['同步中…',''];
+    const t=cloud.lastSync;return[`雲端共用・已同步<br>${t?esc(fmtTime(t.toISOString())):''}`,''];
+  }
+  if(cloud.mode==='connecting')return['連線中…',''];
+  if(!canStore)return['無法儲存！請匯出備份','warn'];
+  return[S.savedAt?`僅存本機<br>${esc(fmtTime(S.savedAt))}`:'僅存本機',''];
+}
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const dayOf=k=>DAYS.find(d=>d.k===k), slotOf=k=>SLOTS.find(s=>s.k===k);
+const dishById=id=>S.dishes.find(d=>d.id===id);
+const fmtTime=iso=>{if(!iso)return'';const t=new Date(iso),p=n=>String(n).padStart(2,'0');return `${t.getMonth()+1}/${t.getDate()} ${p(t.getHours())}:${p(t.getMinutes())}:${p(t.getSeconds())}`};
+const dishLabel=d=>d?`${dayOf(d.day).d} ${slotOf(d.slot).t}・${d.name}`:'臨時採購';
+const nkey=s=>String(s).replace(/\s+/g,'').toLowerCase();
+
+/* ---------- 共用 UI ---------- */
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2400)}
+let lastFocus=null;
+function openSheet(html){lastFocus=document.activeElement;$('sh').innerHTML=html;$('ov').hidden=false;document.body.style.overflow='hidden';const f=$('sh').querySelector('[autofocus]')||$('sh').querySelector('input,button');f&&f.focus()}
+function closeSheet(){$('ov').hidden=true;$('sh').innerHTML='';document.body.style.overflow='';sheetCtx=null;lastFocus&&lastFocus.focus&&lastFocus.focus()}
+let askResolve=null;
+function ask(title,msg,buttons){
+  return new Promise(res=>{
+    askResolve=res;
+    $('askBox').innerHTML=`<div class="sh-h"><h3>${esc(title)}</h3></div><p style="margin:0 0 6px">${esc(msg)}</p><div class="sh-f">${buttons.map(b=>`<button class="btn ${b.cls||'ghost'}" data-ask="${esc(b.v)}">${esc(b.t)}</button>`).join('')}</div>`;
+    $('ask').hidden=false;$('askBox').querySelector('button:last-child').focus();
+  });
+}
+function askDone(v){$('ask').hidden=true;const r=askResolve;askResolve=null;r&&r(v)}
+const chipsHTML=(name,opts,cur,cls='')=>opts.map(o=>`<button type="button" class="chip ${cls||o.c||''}" data-pick="${name}" data-v="${esc(o.v)}" aria-pressed="${o.v===cur}">${esc(o.t)}</button>`).join('');
+
+/* ---------- 食譜插畫 ---------- */
+function rng(seed){let s=seed;return()=>(s=(s*9301+49297)%233280)/233280}
+function art(r,i){
+  const R=rng(i*97+13),W=240,H=150;let g='';
+  const big=t=>/^(sq|chk|cake|roll|fish)$/.test(t);
+  const shape=(t,c,x,y)=>{
+    const a=Math.round(R()*60-30),rot=`transform="rotate(${a} ${x} ${y})"`;
+    switch(t){
+      case 'sq':return `<g ${rot}><rect x="${x-24}" y="${y-22}" width="48" height="44" rx="9" fill="${c}" stroke="#8a5a24" stroke-width="2"/><rect x="${x-17}" y="${y-15}" width="34" height="30" rx="5" fill="#f3d8a0" opacity=".8"/></g>`;
+      case 'ham':return `<ellipse cx="${x}" cy="${y}" rx="16" ry="11" fill="${c}" stroke="#b86b6b" stroke-width="1.5"/>`;
+      case 'chz':return `<path d="M${x-12} ${y+8}l12-20 12 20z" fill="${c}" stroke="#c99a1f" stroke-width="1.5"/>`;
+      case 'hb':return `<g ${rot}><rect x="${x-22}" y="${y-14}" width="44" height="28" rx="12" fill="${c}"/><path d="M${x-14} ${y-6}h28M${x-14} ${y+2}h28M${x-10} ${y+8}h20" stroke="#a96a22" stroke-width="1.6"/></g>`;
+      case 'egg':return `<path d="M${x-20} ${y}c0-14 12-18 20-16s22 4 20 16-16 14-22 12-18-2-18-12z" fill="#fffaf0" stroke="#e8dcc0"/><circle cx="${x+1}" cy="${y-1}" r="8" fill="#f5a623"/>`;
+      case 'saus':return `<g ${rot}><rect x="${x-17}" y="${y-7}" width="34" height="14" rx="7" fill="${c}"/><path d="M${x-8} ${y-3}l4 6M${x+2} ${y-3}l4 6" stroke="#7a2e20" stroke-width="1.5"/></g>`;
+      case 'scr':return `<path d="M${x-12} ${y}c2-8 10-10 14-6 6-4 12 2 9 8-2 6-10 6-13 4-6 3-12-1-10-6z" fill="${c}" stroke="#e2b93b"/>`;
+      case 'shr':return `<path d="M${x-10} ${y+6}c-4-12 6-20 16-16s10 14 2 18" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round"/><path d="M${x+8} ${y+8}l6 4" stroke="#e0603a" stroke-width="3" stroke-linecap="round"/>`;
+      case 'leaf':return `<ellipse cx="${x}" cy="${y}" rx="7" ry="3" ${rot} fill="${c}"/>`;
+      case 'tom':return `<path d="M${x-10} ${y+6}l4-14 14 2 2 12z" fill="${c}" stroke="#a82b1e"/>`;
+      case 'chk':return `<g ${rot}><path d="M${x-28} ${y-4}c4-14 40-16 52-6s2 22-14 22-42-2-38-16z" fill="${c}" stroke="#8b5a28" stroke-width="2"/><path d="M${x-14} ${y-6}l20 8M${x-6} ${y-10}l20 8" stroke="#7a4a20" stroke-width="2" opacity=".6"/></g>`;
+      case 'pep':return `<path d="M${x-12} ${y}q12-10 24 0" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" ${rot}/>`;
+      case 'pota':return `<rect x="${x-8}" y="${y-8}" width="16" height="15" rx="4" fill="${c}" stroke="#c79a3a" ${rot}/>`;
+      case 'mush':return `<path d="M${x-10} ${y}a10 8 0 0120 0z" fill="${c}"/><rect x="${x-3}" y="${y}" width="6" height="8" rx="2" fill="#efe1c2"/>`;
+      case 'bean':return `<ellipse cx="${x}" cy="${y}" rx="4" ry="3" fill="${c}" ${rot}/>`;
+      case 'cake':return `<circle cx="${x}" cy="${y}" r="24" fill="${c}" stroke="#b9792f" stroke-width="2"/><circle cx="${x}" cy="${y}" r="16" fill="none" stroke="#fff" stroke-width="2" opacity=".35"/>`;
+      case 'roll':return `<g ${rot}><rect x="${x-26}" y="${y-10}" width="52" height="20" rx="10" fill="${c}" stroke="#b9873f" stroke-width="1.5"/><path d="M${x-12} ${y-8}v16M${x+4} ${y-8}v16" stroke="#b9873f" opacity=".6"/></g>`;
+      case 'fish':return `<g ${rot}><path d="M${x-20} ${y}q20-14 40 0q-20 14-40 0z" fill="${c}"/><path d="M${x-12} ${y-3}l20 6M${x-6} ${y-5}l14 4" stroke="#fff" opacity=".6"/></g>`;
+      case 'ball':return `<circle cx="${x}" cy="${y}" r="8" fill="${c}" stroke="#5a2e16"/>`;
+      case 'meat':return `<rect x="${x-8}" y="${y-8}" width="16" height="16" rx="3" fill="${c}" stroke="#4a2412" ${rot}/>`;
+      case 'ring':return `<circle cx="${x}" cy="${y}" r="9" fill="none" stroke="${c}" stroke-width="4"/>`;
+      case 'dot':return `<circle cx="${x}" cy="${y}" r="3.2" fill="${c}"/>`;
+    }return'';
+  };
+  const scatter=(x0,y0,w,h,list)=>{const pts=[];list.forEach(([t,c,n])=>{for(let k=0;k<(n||1);k++){let x,y,tr=0;const gap=big(t)?36:t==='dot'||t==='bean'?6:16;do{x=x0+R()*w;y=y0+R()*h;tr++}while(tr<14&&pts.some(p=>Math.hypot(p[0]-x,p[1]-y)<gap));pts.push([x,y]);g+=shape(t,c,Math.round(x),Math.round(y))}})};
+  const steam=(x,y)=>`<g fill="none" stroke="#a08a6a" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M${x} ${y}c-6-8 6-12 0-20"/><path d="M${x+14} ${y+2}c-6-8 6-12 0-20"/></g>`;
+  if(r.v==='pan'){
+    g+=`<rect x="170" y="68" width="66" height="12" rx="6" fill="#4a3424"/><ellipse cx="105" cy="80" rx="78" ry="52" fill="#2f2a26"/><ellipse cx="105" cy="76" rx="68" ry="44" fill="#3d3732"/>`;
+    const order=[...r.f].sort((a,b)=>big(b[0])-big(a[0]));scatter(62,54,86,44,order);g+=steam(95,30);
+  }else if(r.v==='pot'){
+    g+=`<path d="M48 58h124l-8 74H56z" fill="#5a5f63"/><rect x="40" y="52" width="140" height="10" rx="5" fill="#71777b"/><path d="M40 70h-14M180 70h14" stroke="#4a4f53" stroke-width="7" stroke-linecap="round"/><ellipse cx="110" cy="58" rx="64" ry="9" fill="${r.f[0]?.[1]||'#f2c94c'}"/>`;
+    r.f.slice(1).forEach(([t,c,n])=>{for(let k=0;k<n;k++)g+=`<circle cx="${Math.round(64+R()*92)}" cy="${Math.round(54+R()*8)}" r="3" fill="${c}"/>`});
+    if(r.id==='r7')g+=`<rect x="92" y="54" width="8" height="5" fill="#e48b8b"/><rect x="118" y="56" width="7" height="5" fill="#e48b8b"/>`;
+    g+=steam(100,40);
+  }else if(r.v==='mug'){
+    const top=r.f[0]?.[1]||'#5a3320';
+    g+=`<path d="M150 70c26 0 26 40 0 40" fill="none" stroke="#7c1e2a" stroke-width="9"/><path d="M62 52h96l-8 84H70z" fill="#7c1e2a"/><path d="M66 70h88M68 92h84" stroke="#f6eedb" stroke-width="3" stroke-dasharray="6 6"/><ellipse cx="110" cy="52" rx="48" ry="9" fill="${top}"/>`;
+    if(r.mm)[[88,46],[104,44],[122,47],[112,52],[94,52],[132,50]].forEach(([x,y])=>g+=`<rect x="${x}" y="${y-6}" width="12" height="10" rx="3" fill="#fffaf0" stroke="#e8dcc0"/>`);
+    if(r.f[1])g+=`<circle cx="148" cy="48" r="14" fill="#f6b24a" stroke="${r.f[1][1]}" stroke-width="3"/><path d="M148 36v24M136 48h24M140 40l16 16M156 40l-16 16" stroke="#fbe0a0" stroke-width="1.5"/><rect x="84" y="20" width="6" height="40" rx="3" fill="#8a4a24" transform="rotate(-18 87 40)"/>`;
+    g+=steam(102,28);
+  }else if(r.v==='cup'){
+    g+=`<path d="M70 30h80l-10 108H80z" fill="#ffffff55" stroke="#c9b48a" stroke-width="2"/><path d="M74 72h72l-6 64H80z" fill="#fbf7ee"/><path d="M76 92h68" stroke="#e8dcc0" stroke-width="2"/>`;
+    for(let k=0;k<10;k++)g+=`<rect x="${78+R()*58}" y="${54+R()*14}" width="9" height="8" rx="2" fill="${k%3?'#d9a441':'#c0392b'}"/>`;
+    for(let k=0;k<12;k++)g+=`<circle cx="${80+R()*60}" cy="${46+R()*8}" r="3" fill="#a8743a"/>`;
+  }else if(r.v==='board'){
+    g+=`<rect x="22" y="40" width="176" height="92" rx="14" fill="#a87447"/><rect x="198" y="76" width="24" height="18" rx="9" fill="#a87447"/><path d="M34 60h150M34 100h150" stroke="#8f5f36" stroke-width="1.5" opacity=".5"/>`;
+    if(r.f.length){const order=[...r.f].sort((a,b)=>big(b[0])-big(a[0]));scatter(50,60,120,52,order)}
+    else for(let k=0;k<6;k++){const x=50+k*24,y=70+(k%2)*28;g+=`<line x1="${x}" y1="${y-22}" x2="${x}" y2="${y+14}" stroke="#e8d2a6" stroke-width="2"/><circle cx="${x}" cy="${y-8}" r="9" fill="#d23a2c"/><ellipse cx="${x}" cy="${y+1}" rx="8" ry="3" fill="#4f8a3e"/><circle cx="${x}" cy="${y+10}" r="8" fill="#fbf7ee" stroke="#e8dcc0"/>`}
+  }
+  g+=`<g stroke="#b9a77f" stroke-width="1.4" opacity=".7"><path d="M214 18v14M207 25h14M209 20l10 10M219 20l-10 10"/></g>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(r.name)}示意插畫">${g}</svg>`;
+}
+
+/* ---------- 渲染 ---------- */
+function parseQ(q){const m=String(q).trim().match(/^(\d+(?:\.\d+)?|半)\s*(.*)$/);if(!m)return null;return{n:m[1]==='半'?.5:+m[1],u:m[2].trim()}}
+function sumQty(qs){
+  const u=new Map(),other=[];
+  qs.forEach(q=>{q=String(q||'').trim();if(!q)return;const p=parseQ(q);if(p&&!/^[\d.]/.test(p.u))u.set(p.u,(u.get(p.u)||0)+p.n);else if(!other.includes(q))other.push(q)});
+  return[...[...u].map(([k,n])=>n===.5?'半'+k:`${+n.toFixed(2)} ${k}`.trim()),...other].join('＋');
+}
+function groups(){
+  const m=new Map();
+  S.items.forEach(i=>{const k=nkey(i.name)+'|'+i.buyer;let g=m.get(k);if(!g){g={key:k,name:i.name,buyer:i.buyer,rows:[]};m.set(k,g)}g.rows.push(i)});
+  return[...m.values()].map(g=>Object.assign(g,{id:g.rows[0].id,bought:g.rows.every(r=>r.bought),some:g.rows.some(r=>r.bought),qty:sumQty(g.rows.map(r=>r.qty))}));
+}
+const groupOf=id=>groups().find(g=>g.rows.some(r=>r.id===id));
+const useLabel=g=>[...new Set(g.rows.map(r=>dishLabel(dishById(r.dishId))))].join('、');
+function stats(){
+  let filled=0;DAYS.forEach(d=>SLOTS.forEach(s=>{if(S.dishes.some(x=>x.day===d.k&&x.slot===s.k))filled++}));
+  const G=groups(),pend=b=>G.filter(g=>g.buyer===b&&!g.bought).length;
+  const tot=G.length,done=G.filter(g=>g.bought).length;
+  return{filled,empty:12-filled,yy:pend('YY'),tl:pend('TL'),tot,done,pct:tot?Math.round(done/tot*100):0};
+}
+function render(){
+  document.querySelectorAll('[data-nav]').forEach(a=>a.getAttribute('data-nav')===view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  ['overview','plan','shop','recipes'].forEach(v=>$('v-'+v).hidden=v!==view);
+  const sv=$('saved'),[stx,scl]=syncText();sv.innerHTML=stx;sv.className='saved '+scl;
+  const st=stats();const nc=$('navCount');nc.hidden=!(st.yy+st.tl);nc.textContent=st.yy+st.tl;
+  if(view==='overview')renderOverview(st);
+  if(view==='plan')renderPlan();
+  if(view==='shop')renderShop(st);
+  if(view==='recipes')renderRecipes();
+}
+function renderOverview(st){
+  $('days').innerHTML=DAYS.map(d=>`<div><b>Day ${d.n}</b><span>${d.d}</span><small>${d.w}</small></div>`).join('');
+  $('stats').innerHTML=`
+   <div class="card stat"><small>已安排餐點</small><b>${st.filled}<i>/ 12 餐</i></b></div>
+   <div class="card stat"><small>尚未安排</small><b style="color:var(--wine)">${st.empty}<i>餐</i></b></div>
+   <div class="card stat yy"><small>YY 尚未採購</small><b>${st.yy}<i>項</i></b></div>
+   <div class="card stat tl"><small>TL 尚未採購</small><b>${st.tl}<i>項</i></b></div>
+   <div class="card stat pct"><small>採購完成度　${st.done} / ${st.tot} 項</small><b>${st.pct}<i>%</i></b><div class="bar"><i style="width:${st.pct}%"></i></div></div>`;
+  $('menuTable').innerHTML=`<thead></thead><tbody>${DAYS.map(d=>`<tr><th>${d.d}<small>${d.w}</small></th><td>${SLOTS.map(s=>{const ds=S.dishes.filter(x=>x.day===d.k&&x.slot===s.k);return `<div><span class="muted" style="font-size:13px">${s.t}｜</span>${ds.length?ds.map(x=>esc(x.name)).join('、'):'<span class="muted">尚未安排</span>'}</div>`}).join('')}</td></tr>`).join('')}</tbody>`;
+  $('syncNote').textContent=cloud.kind==='fb'?'任何打開這個網址的人都看到同一份清單，修改會即時同步到所有手機，不需要登入。每台裝置也會留一份本機副本；建議出發前再「匯出備份」留一份檔案。':cloud.mode==='local'?'目前只存在這台裝置的瀏覽器，不會和其他手機同步。要交換資料請用「匯出備份」與「匯入備份」。':$('syncNote').textContent;
+  $('saveInfo').innerHTML=cloud.mode==='cloud'?(cloud.ready?(cloud.err?`<span style="color:var(--wine)">${esc(cloud.err)}</span>`:`<b>雲端共用中</b>：每次新增、修改、勾選都會即時同步到所有打開這個連結的手機。${cloud.lastSync?`最後同步：<b>${esc(fmtTime(cloud.lastSync.toISOString()))}</b>`:''}`):(cloud.slow?'<span style="color:var(--wine)">暫時連不上雲端，先顯示這台裝置上次的資料。</span>':'正在連線雲端共用清單…')):canStore?(S.savedAt?`最後儲存時間：<b>${esc(fmtTime(S.savedAt))}</b>`:'目前還沒有任何紀錄，新增第一道料理後就會自動保存。'):'<span style="color:var(--wine)">此瀏覽器目前無法寫入儲存空間（可能是無痕模式），請盡快匯出備份。</span>';
+}
+function renderPlan(){
+  $('plan').innerHTML=`<div class="plan-head"><div>日期</div>${SLOTS.map(s=>`<div>${s.t}</div>`).join('')}</div>`+DAYS.map(d=>`
+   <article class="card dayc"><div class="dayc-h"><b>DAY ${d.n}</b><span>${d.d} ${d.w}</span><small>${S.dishes.filter(x=>x.day===d.k).length} 道料理</small></div>
+   <div class="slots">${SLOTS.map(s=>{const ds=S.dishes.filter(x=>x.day===d.k&&x.slot===s.k);return `<div class="slot"><div class="slot-h">${SLOT_ICON[s.k]}<h4>${s.t}</h4></div>
+     ${ds.map(x=>{const its=S.items.filter(i=>i.dishId===x.id),yy=its.filter(i=>i.buyer==='YY').length,tl=its.length-yy,left=its.filter(i=>!i.bought).length;
+       return `<button class="dish" data-act="editDish" data-id="${esc(x.id)}" aria-label="編輯 ${esc(x.name)}"><b>${esc(x.name)}</b>${x.note?`<div class="nt">${esc(x.note)}</div>`:''}<div class="meta">${its.length?`食材 ${its.length} 項${yy?` <span class="badge YY">YY ${yy}</span>`:''}${tl?` <span class="badge TL">TL ${tl}</span>`:''}${left?` ・未買 ${left}`:' ・已備齊'}`:'尚未設定食材'}</div></button>`}).join('')}
+     <div class="slot-a"><button class="add" data-act="newDish" data-day="${d.k}" data-slot="${s.k}">＋ 新增料理</button><button class="add2" data-act="pickRecipe" data-day="${d.k}" data-slot="${s.k}">從食譜</button></div></div>`}).join('')}</div></article>`).join('');
+}
+function renderShop(st){
+  $('shopFilter').innerHTML=[{v:'all',t:'全部',c:''},{v:'YY',t:'YY',c:'yy'},{v:'TL',t:'TL',c:'tl'}].map(o=>`<button class="chip ${o.c}" data-act="shopF" data-v="${o.v}" aria-pressed="${shopF===o.v}">${o.t}<span class="c">${o.v==='all'?st.yy+st.tl:o.v==='YY'?st.yy:st.tl}</span></button>`).join('');
+  const hide=$('hideDone').checked,G=groups();
+  const by=new Map();G.forEach(g=>{const n=nkey(g.name);by.set(n,(by.get(n)||0)+1)});
+  const split=G.filter(g=>g.buyer==='YY'&&by.get(nkey(g.name))>1);
+  $('dupBox').innerHTML=split.length?`<div class="card dup"><h4>同一食材分給兩人購買（${split.length} 種）</h4><ul>${split.map(g=>`<li><b>${esc(g.name)}</b>：YY ${esc(g.qty||'未填')}、TL ${esc(G.find(x=>x.buyer==='TL'&&nkey(x.name)===nkey(g.name)).qty||'未填')}</li>`).join('')}</ul><p>若要由同一人一起買，點該項目的購買人按鈕切換，數量就會自動合併。</p></div>`:'';
+  const groupsB=(shopF==='all'?BUYERS:[shopF]);
+  $('blist').className='blist'+(groupsB.length>1?' two':'');
+  if(!S.items.length){$('blist').innerHTML=`<div class="card panel"><p class="empty">採購清單還是空的。到「餐食規劃」為料理加入食材，或從「料理食譜」加入餐食時勾選同步食材，也可以按上方「臨時採購項目」手動新增。</p></div>`;return}
+  $('blist').innerHTML=groupsB.map(b=>{
+    const all=G.filter(g=>g.buyer===b),left=all.filter(g=>!g.bought).length;
+    let its=hide?all.filter(g=>!g.bought):all;
+    its.sort((a,c)=>(a.bought-c.bought)||a.name.localeCompare(c.name,'zh-Hant'));
+    return `<section class="card"><div class="bgrp-h ${b}"><h3>${b} 購買</h3><small>尚未購買 <b>${left}</b> 項／共 ${all.length} 項</small></div>
+     ${its.length?its.map(g=>`<div class="item${g.bought?' done':''}">
+       <label class="ck"><input type="checkbox" data-act="buy" data-id="${esc(g.id)}" ${g.bought?'checked':''} aria-label="${esc(g.name)} 已購買"></label>
+       <div class="it-main" data-act="editItem" data-id="${esc(g.id)}"><b>${esc(g.name)}</b><span class="q">${esc(g.qty)}</span>${g.rows.length>1?`<span class="dp">已合併 ${g.rows.length} 筆</span>`:''}${!g.bought&&g.some?`<span class="dp" style="color:var(--wine)">部分已買</span>`:''}<span class="u">用於：${esc(useLabel(g))}</span></div>
+       <div class="it-act"><button class="swap ${g.buyer}" data-act="swap" data-id="${esc(g.id)}" aria-label="切換購買人，目前 ${g.buyer}">${g.buyer}</button></div>
+     </div>`).join(''):`<p class="empty" style="padding:12px 14px">${hide&&left===0&&all.length?'全部買齊了！':'目前沒有項目。'}</p>`}
+    </section>`}).join('');
+}
+function renderRecipes(){
+  $('recFilter').innerHTML=chipsHTML('rec',[{v:'all',t:'全部餐別'},{v:'b',t:'早餐'},{v:'l',t:'午餐'},{v:'d',t:'晚餐・點心'}],recF);
+  $('styleFilter').innerHTML=chipsHTML('sty',[{v:'all',t:'全部風格'},{v:'xm',t:'聖誕經典'},{v:'eu',t:'歐洲在地'},{v:'cr',t:'創意露營'}],styF);
+  drawRecipes();
+}
+function drawRecipes(){
+  const q=nkey($('recQ').value);
+  const list=RECIPES.map((r,i)=>[r,i]).filter(([r])=>(recF==='all'||r.slot===recF)&&(styF==='all'||r.cat===styF)&&(!q||nkey(r.name+(r.origin||'')+CATS[r.cat]+r.ing.map(x=>x[0]).join('')).includes(q)));
+  $('recCount').textContent=`共 ${list.length} 道（全部 ${RECIPES.length} 道）`;
+  $('rgrid').innerHTML=list.length?list.map(([r,i])=>{
+    const total=r.prep+r.cook;
+    return `<article class="card rc">${art(r,i)}<div class="rc-b">
+      <div class="tm"><span class="k">${CATS[r.cat]}${r.origin?'・'+r.origin:''}</span></div>
+      <h3>${esc(r.name)}</h3>
+      <div class="tm"><span>前置 ${r.prep} 分</span><span>烹煮 ${r.cook?r.cook+' 分':'免開火'}</span><span class="t">約 ${total} 分上桌${r.adv?'＊':''}</span><span>建議：${r.snack?'晚餐・點心':slotOf(r.slot).t}</span></div>
+      ${r.adv?`<div class="adv"><span class="stamp">需提前準備</span> ${esc(r.adv)}</div>`:''}
+      ${r.tip?`<div class="tip">${esc(r.tip)}</div>`:''}
+      <details><summary>食材、步驟與器具</summary>
+        <h5>食材（約 2～3 人份）</h5><ul>${r.ing.map(([n,q])=>`<li>${esc(n)}　<span class="muted">${esc(q)}</span></li>`).join('')}</ul>
+        <h5>步驟</h5><ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+        <h5>所需器具</h5><p style="margin:0;font-size:14px">${r.tools.map(esc).join('、')}</p>
+      </details>
+      <div class="foot"><small>${r.ing.length} 項食材</small><button class="btn solid sm" data-act="addRecipe" data-id="${r.id}">加入餐食</button></div>
+    </div></article>`}).join(''):`<p class="empty">找不到符合的料理，換個關鍵字或篩選試試。</p>`;
+}
+
+/* ---------- 料理編輯（彈出） ---------- */
+let sheetCtx=null;
+function dishSheet(opt){
+  const d=opt.id?dishById(opt.id):null;
+  const ings=d?S.items.filter(i=>i.dishId===d.id).map(i=>({id:i.id,name:i.name,qty:i.qty,buyer:i.buyer})):[];
+  sheetCtx={type:'dish',id:d?.id||null,day:d?.day||opt.day,slot:d?.slot||opt.slot,ings,def:ings[0]?.buyer||'YY'};
+  const c=sheetCtx;
+  openSheet(`<form id="dishForm"><div class="sh-h"><h3 id="shTitle">${d?'編輯料理':'新增料理'}<small id="dishWhere"></small></h3><button type="button" class="x" data-act="close" aria-label="關閉">×</button></div>
+    <label class="fld"><span>料理名稱</span><input class="inp" id="dName" required maxlength="40" placeholder="例如：德式香腸炒蛋" value="${esc(d?.name||'')}" autofocus></label>
+    ${d?'':`<div style="margin:-4px 0 12px"><button type="button" class="btn ghost sm" data-act="pickRecipe" data-day="${c.day}" data-slot="${c.slot}">改從食譜挑選</button></div>`}
+    <div class="row2"><label class="fld"><span>日期</span><select class="inp" id="dDay">${DAYS.map(x=>`<option value="${x.k}" ${x.k===c.day?'selected':''}>${x.d} ${x.w}</option>`).join('')}</select></label>
+    <label class="fld"><span>餐別</span><select class="inp" id="dSlot">${SLOTS.map(x=>`<option value="${x.k}" ${x.k===c.slot?'selected':''}>${x.t}</option>`).join('')}</select></label></div>
+    <label class="fld"><span>備註（選填）</span><textarea class="inp" id="dNote" maxlength="200" placeholder="例如：多做一份給隔壁營位">${esc(d?.note||'')}</textarea></label>
+    <div class="ing-h"><b>所需食材與採購人</b><span class="chips"><button type="button" class="btn ghost sm" data-act="allBuyer" data-v="YY">全部 YY</button><button type="button" class="btn ghost sm" data-act="allBuyer" data-v="TL">全部 TL</button></span></div>
+    <div id="ingList"></div>
+    <button type="button" class="add" style="width:100%" data-act="addIng">＋ 新增一項食材</button>
+    <div class="sh-f">${d?`<button type="button" class="btn danger" data-act="delDish">刪除料理</button><span class="sp"></span>`:''}<button type="button" class="btn ghost" data-act="close">取消</button><button type="submit" class="btn solid">儲存</button></div></form>`);
+  drawIngs();
+}
+function drawIngs(){
+  const c=sheetCtx;
+  $('ingList').innerHTML=c.ings.length?c.ings.map((g,k)=>`<div class="ing"><input class="inp" data-ing="${k}" data-f="name" placeholder="食材" value="${esc(g.name)}" aria-label="食材名稱"><input class="inp" data-ing="${k}" data-f="qty" placeholder="數量" value="${esc(g.qty)}" aria-label="數量"><button type="button" class="swap ${g.buyer}" data-act="ingBuyer" data-k="${k}" aria-label="切換採購人，目前 ${g.buyer}">${g.buyer}</button><button type="button" class="del" data-act="delIng" data-k="${k}" aria-label="移除這項食材">×</button></div>`).join(''):`<p class="empty" style="margin:0 0 8px">還沒有食材，可以先只存料理名稱，之後再補。</p>`;
+}
+function saveDish(){
+  const c=sheetCtx,name=$('dName').value.trim();
+  if(!name){$('dName').focus();toast('請輸入料理名稱');return}
+  const day=$('dDay').value,slot=$('dSlot').value,note=$('dNote').value.trim();
+  let d=c.id?dishById(c.id):null;
+  if(!d){d={id:uid(),name,note,day,slot,recipeId:null};S.dishes.push(d)}else Object.assign(d,{name,note,day,slot});
+  const keep=new Set();
+  c.ings.filter(g=>g.name.trim()).forEach(g=>{
+    let it=g.id&&S.items.find(i=>i.id===g.id);
+    if(it){Object.assign(it,{name:g.name.trim(),qty:g.qty.trim(),buyer:g.buyer})}
+    else{it={id:uid(),name:g.name.trim(),qty:g.qty.trim(),buyer:g.buyer,dishId:d.id,bought:false};S.items.push(it)}
+    keep.add(it.id);
+  });
+  S.items=S.items.filter(i=>i.dishId!==d.id||keep.has(i.id));
+  closeSheet();save();toast(`已儲存「${name}」`);
+}
+async function delDish(){
+  const d=dishById(sheetCtx.id);if(!d)return;
+  const n=S.items.filter(i=>i.dishId===d.id).length;
+  const btns=[{t:'取消',v:'no'}];
+  if(n)btns.push({t:'保留食材為臨時採購',v:'keep'});
+  btns.push({t:n?`連同 ${n} 項食材刪除`:'刪除',v:'all',cls:'wine'});
+  const r=await ask('刪除料理？',`確定要刪除「${d.name}」嗎？${n?'這道料理有採購食材，請選擇如何處理。':''}`,btns);
+  if(r==='no')return;
+  S.dishes=S.dishes.filter(x=>x.id!==d.id);
+  if(r==='keep')S.items.forEach(i=>{if(i.dishId===d.id)i.dishId=null});else S.items=S.items.filter(i=>i.dishId!==d.id);
+  closeSheet();save();toast('已刪除料理');
+}
+
+/* ---------- 食譜加入餐食 ---------- */
+const existing=n=>S.items.find(i=>nkey(i.name)===nkey(n));
+function recipeAddSheet(rid,day,slot){
+  const r=RECIPES.find(x=>x.id===rid);
+  sheetCtx={type:'radd',rid,day:day||DAYS[0].k,slot:slot||r.slot,sync:true,buyer:'YY',per:r.ing.map(([n])=>existing(n)?.buyer||null)};
+  drawRadd();
+}
+function drawRadd(){
+  const c=sheetCtx,r=RECIPES.find(x=>x.id===c.rid);
+  const merge=r.ing.filter(([n],k)=>{const b=c.per[k]||c.buyer;return S.items.some(i=>nkey(i.name)===nkey(n)&&i.buyer===b)}).length;
+  openSheet(`<div class="sh-h"><h3 id="shTitle">加入餐食<small>${esc(r.name)}・約 ${r.prep+r.cook} 分鐘上桌</small></h3><button class="x" data-act="close" aria-label="關閉">×</button></div>
+   <div class="fld"><span>1. 選擇日期</span><div class="chips">${chipsHTML('rDay',DAYS.map(d=>({v:d.k,t:`${d.d} ${d.w}`})),c.day)}</div></div>
+   <div class="fld"><span>2. 選擇餐別</span><div class="chips">${chipsHTML('rSlot',SLOTS.map(s=>({v:s.k,t:s.t})),c.slot)}</div></div>
+   <label class="sw"><input type="checkbox" id="rSync" ${c.sync?'checked':''}> 同步加入 ${r.ing.length} 項食材到採購清單</label>
+   <div id="rBuy" ${c.sync?'':'hidden'}>
+     <div class="fld" style="margin-top:8px"><span>採購負責人（可逐項調整）</span><div class="chips">${chipsHTML('rBuyer',[{v:'YY',t:'全部 YY',c:'yy'},{v:'TL',t:'全部 TL',c:'tl'}],c.buyer)}</div></div>
+     ${merge?`<p class="tip" style="margin:0 0 8px">有 ${merge} 項食材清單裡已經有了，加入後會自動合併數量。</p>`:''}
+     <div>${r.ing.map(([n,q],k)=>{const b=c.per[k]||c.buyer,ex=S.items.some(i=>nkey(i.name)===nkey(n)&&i.buyer===b);return `<div class="ing" style="grid-template-columns:minmax(0,1fr) auto auto"><span>${esc(n)}${ex?' <span class="dp" style="font-size:12px;color:var(--gold);font-weight:700">合併</span>':''}</span><span class="muted" style="font-size:14px">${esc(q)}</span><button type="button" class="swap ${b}" data-act="rPer" data-k="${k}" aria-label="${esc(n)} 採購人 ${b}">${b}</button></div>`}).join('')}</div>
+   </div>
+   ${r.adv?`<p class="adv" style="margin-top:10px">${esc(r.adv)}</p>`:''}
+   <div class="sh-f"><button class="btn ghost" data-act="close">取消</button><button class="btn solid" data-act="confirmRadd">加入餐食</button></div>`);
+}
+function confirmRadd(){
+  const c=sheetCtx,r=RECIPES.find(x=>x.id===c.rid);
+  const d={id:uid(),name:r.name,note:'',day:c.day,slot:c.slot,recipeId:r.id};S.dishes.push(d);
+  let merged=0;
+  if(c.sync)r.ing.forEach(([n,q],k)=>{const b=c.per[k]||c.buyer;if(S.items.some(i=>nkey(i.name)===nkey(n)&&i.buyer===b))merged++;S.items.push({id:uid(),name:n,qty:q,buyer:b,dishId:d.id,bought:false})});
+  closeSheet();save();toast(`已加入 ${dayOf(c.day).d} ${slotOf(c.slot).t}${c.sync?(merged?`，${merged} 項食材已合併數量`:'，食材已同步'):''}`);
+}
+function pickRecipeSheet(day,slot){
+  const list=[...RECIPES].sort((a,b)=>(b.slot===slot)-(a.slot===slot));
+  openSheet(`<div class="sh-h"><h3 id="shTitle">從食譜挑選<small>${dayOf(day).d} ${dayOf(day).w}・${slotOf(slot).t}</small></h3><button class="x" data-act="close" aria-label="關閉">×</button></div>
+   <input class="inp" id="pickQ" type="search" placeholder="搜尋料理或食材" aria-label="搜尋食譜" style="margin-bottom:10px">
+   <div class="pick" id="pickList">${list.map(r=>`<button data-act="pickR" data-id="${r.id}" data-day="${day}" data-slot="${slot}" data-s="${esc(nkey(r.name+(r.origin||'')+CATS[r.cat]+r.ing.map(x=>x[0]).join('')))}"><span>${esc(r.name)}<br><small>${CATS[r.cat]}${r.origin?'・'+r.origin:''}</small></span><small>${r.slot===slot?'推薦・':''}約 ${r.prep+r.cook} 分</small></button>`).join('')}</div>`);
+}
+
+/* ---------- 採購項目 ---------- */
+function itemSheet(id){
+  const g=id?groupOf(id):null,multi=g&&g.rows.length>1;
+  sheetCtx={type:'item',ids:g?g.rows.map(r=>r.id):[],buyer:g?.buyer||(shopF==='TL'?'TL':'YY')};
+  openSheet(`<form id="itemForm"><div class="sh-h"><h3 id="shTitle">${g?'修改採購項目':'新增臨時採購'}<small>${g?(multi?`已合併 ${g.rows.length} 筆需求，合計 ${esc(g.qty)}`:'用於：'+esc(useLabel(g))):'不屬於任何料理的採購，例如木炭、冰塊、垃圾袋'}</small></h3><button type="button" class="x" data-act="close" aria-label="關閉">×</button></div>
+   <label class="fld"><span>品項名稱</span><input class="inp" id="iName" required maxlength="40" value="${esc(g?.name||'')}" placeholder="例如：冰塊" autofocus></label>
+   ${multi?`<div class="fld"><span>各料理需要的數量</span>${g.rows.map(r=>`<label class="ing" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)"><span style="font-size:14px">${esc(dishLabel(dishById(r.dishId)))}</span><input class="inp" data-q="${esc(r.id)}" value="${esc(r.qty)}" maxlength="30" aria-label="數量"></label>`).join('')}</div>`
+   :`<label class="fld"><span>數量</span><input class="inp" id="iQty" maxlength="30" value="${esc(g?.rows[0].qty||'')}" placeholder="例如：2 包"></label>`}
+   <div class="fld"><span>購買人</span><div class="chips">${chipsHTML('iBuyer',[{v:'YY',t:'YY',c:'yy'},{v:'TL',t:'TL',c:'tl'}],sheetCtx.buyer)}</div></div>
+   ${g?`<label class="sw"><input type="checkbox" id="iBought" ${g.bought?'checked':''}> 已購買</label>`:''}
+   <div class="sh-f">${g?`<button type="button" class="btn danger" data-act="delItem">刪除</button><span class="sp"></span>`:''}<button type="button" class="btn ghost" data-act="close">取消</button><button type="submit" class="btn solid">儲存</button></div></form>`);
+}
+function saveItem(){
+  const c=sheetCtx,name=$('iName').value.trim();if(!name){toast('請輸入品項名稱');return}
+  if(!c.ids.length)S.items.push({id:uid(),name,qty:$('iQty').value.trim(),buyer:c.buyer,dishId:null,bought:false});
+  else{
+    const rows=c.ids.map(id=>S.items.find(x=>x.id===id)).filter(Boolean),bought=$('iBought').checked;
+    rows.forEach(r=>{r.name=name;r.buyer=c.buyer;r.bought=bought;const qi=$('sh').querySelector(`[data-q="${CSS.escape(r.id)}"]`);r.qty=(qi?qi.value:$('iQty')?.value??r.qty).trim()});
+  }
+  closeSheet();save();toast('採購清單已更新');
+}
+
+/* ---------- 備份 ---------- */
+async function doExport(){
+  const t=new Date(),p=n=>String(n).padStart(2,'0');
+  const json=JSON.stringify({app:'christmas-hunter-camp',exportedAt:t.toISOString(),data:S},null,2);
+  const filename=`聖誕露營備份_${t.getFullYear()}${p(t.getMonth()+1)}${p(t.getDate())}-${p(t.getHours())}${p(t.getMinutes())}.json`;
+  if(DL){try{await DL.save({filename,data:json});toast('備份檔已下載');return}catch(e){if(e&&/declin|cancel|abort/i.test(String(e.code||e.message||e))){toast('已取消下載');return}}}
+  if(!window.claude){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('備份檔已下載');return}catch(e){}}
+  openSheet(`<div class="sh-h"><h3 id="shTitle">匯出備份<small>這裡無法直接下載檔案，請複製下方內容，貼到記事本存成 .json 檔，或直接傳給對方。</small></h3><button class="x" data-act="close" aria-label="關閉">×</button></div>
+   <textarea class="inp json" id="jsonOut" readonly>${esc(json)}</textarea>
+   <div class="sh-f"><button class="btn ghost" data-act="close">關閉</button><button class="btn solid" data-act="copyJson">複製內容</button></div>`);
+}
+async function doImport(text){
+  let o;try{o=JSON.parse(text)}catch(e){toast('檔案格式不正確，無法匯入');return}
+  const n=norm(o&&o.data?o.data:o);
+  if(!n){toast('這不是聖誕露營的備份檔');return}
+  const r=await ask('匯入備份？',`備份內含 ${n.dishes.length} 道料理、${n.items.length} 項採購。匯入後會取代目前的所有紀錄（雲端共用時，大家的清單都會一起更新）。`,[{t:'取消',v:'no'},{t:'確定匯入',v:'yes',cls:'solid'}]);
+  if(r!=='yes')return;
+  S=n;save();toast('備份已還原');
+}
+async function clearAll(){
+  const r1=await ask('清空本次露營紀錄？','所有料理、食材與採購狀態都會被刪除。建議先「匯出備份」。',[{t:'取消',v:'no'},{t:'繼續',v:'yes',cls:'wine'}]);
+  if(r1!=='yes')return;
+  const r2=await ask('最後確認','清空後無法復原，所有共用這份清單的人也會一起被清空。真的要刪除全部紀錄嗎？',[{t:'不要刪除',v:'no'},{t:'確定清空',v:'yes',cls:'wine'}]);
+  if(r2!=='yes')return;
+  S=blank();save();toast('已清空所有紀錄');
+}
+
+/* ---------- 事件 ---------- */
+document.addEventListener('click',async e=>{
+  const ab=e.target.closest('[data-ask]');if(ab){askDone(ab.dataset.ask);return}
+  if(e.target===$('ov')){closeSheet();return}
+  if(e.target===$('ask')){askDone('no');return}
+  const pk=e.target.closest('[data-pick]');
+  if(pk){
+    const v=pk.dataset.v,n=pk.dataset.pick;
+    if(n==='rec'){recF=v;render();return}
+    if(n==='sty'){styF=v;render();return}
+    if(n==='rDay')sheetCtx.day=v;
+    if(n==='rSlot')sheetCtx.slot=v;
+    if(n==='rBuyer'){sheetCtx.buyer=v;sheetCtx.per=sheetCtx.per.map(()=>null)}
+    if(n==='iBuyer'){sheetCtx.buyer=v;pk.parentNode.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',b===pk));return}
+    if(sheetCtx?.type==='radd'){const y=$('sh').scrollTop;drawRadd();$('sh').scrollTop=y}
+    return;
+  }
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const a=t.dataset.act,id=t.dataset.id;
+  switch(a){
+    case 'close':closeSheet();break;
+    case 'newDish':dishSheet({day:t.dataset.day,slot:t.dataset.slot});break;
+    case 'editDish':dishSheet({id});break;
+    case 'pickRecipe':pickRecipeSheet(t.dataset.day,t.dataset.slot);break;
+    case 'pickR':recipeAddSheet(id,t.dataset.day,t.dataset.slot);break;
+    case 'addRecipe':recipeAddSheet(id);break;
+    case 'confirmRadd':confirmRadd();break;
+    case 'rPer':{const k=+t.dataset.k,c=sheetCtx;c.per[k]=(c.per[k]||c.buyer)==='YY'?'TL':'YY';const y=$('sh').scrollTop;drawRadd();$('sh').scrollTop=y;break}
+    case 'addIng':sheetCtx.ings.push({id:null,name:'',qty:'',buyer:sheetCtx.def});drawIngs();$('ingList').querySelector(`[data-ing="${sheetCtx.ings.length-1}"]`).focus();break;
+    case 'delIng':sheetCtx.ings.splice(+t.dataset.k,1);drawIngs();break;
+    case 'ingBuyer':{const g=sheetCtx.ings[+t.dataset.k];g.buyer=g.buyer==='YY'?'TL':'YY';sheetCtx.def=g.buyer;drawIngs();break}
+    case 'allBuyer':sheetCtx.def=t.dataset.v;sheetCtx.ings.forEach(g=>g.buyer=t.dataset.v);drawIngs();break;
+    case 'delDish':delDish();break;
+    case 'shopF':shopF=t.dataset.v;render();break;
+    case 'swap':{const g=groupOf(id);if(g){const nb=g.buyer==='YY'?'TL':'YY';g.rows.forEach(r=>r.buyer=nb);save();toast(`「${g.name}」改由 ${nb} 購買`)}break}
+    case 'editItem':itemSheet(id);break;
+    case 'newItem':itemSheet(null);break;
+    case 'delItem':{const rows=sheetCtx.ids.map(x=>S.items.find(i=>i.id===x)).filter(Boolean);const nd=new Set(rows.filter(r=>r.dishId).map(r=>r.dishId)).size;const r=await ask('刪除採購項目？',`確定刪除「${rows[0]?.name||''}」${nd?`？這也會從 ${nd} 道料理的食材中移除。`:'？'}`,[{t:'取消',v:'no'},{t:'刪除',v:'yes',cls:'wine'}]);if(r==='yes'){const ids=new Set(sheetCtx.ids);S.items=S.items.filter(x=>!ids.has(x.id));closeSheet();save();toast('已刪除')}break}
+    case 'export':doExport();break;
+    case 'import':$('importFile').click();break;
+    case 'clearAll':clearAll();break;
+    case 'copyJson':try{await navigator.clipboard.writeText($('jsonOut').value);toast('已複製，可貼到記事本或傳給對方')}catch(err){$('jsonOut').select();toast('請長按選取後手動複製')}break;
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.act==='buy'){const g=groupOf(t.dataset.id);if(g){g.rows.forEach(r=>r.bought=t.checked);save()}}
+  if(t.id==='hideDone')render();
+  if(t.id==='rSync'){sheetCtx.sync=t.checked;$('rBuy').hidden=!t.checked}
+  if(t.id==='importFile'&&t.files[0]){const f=t.files[0];f.text().then(doImport);t.value=''}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='recQ'){drawRecipes();return}if(t.id==='pickQ'){const q=nkey(t.value);$('pickList').querySelectorAll('button').forEach(b=>b.hidden=!!q&&!b.dataset.s.includes(q));return}if(t.dataset.ing!=null&&sheetCtx?.type==='dish'){sheetCtx.ings[+t.dataset.ing][t.dataset.f]=t.value}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='dishForm')saveDish();if(e.target.id==='itemForm')saveItem()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if(!$('ask').hidden)askDone('no');else if(!$('ov').hidden)closeSheet()}
+  if(e.key==='Enter'&&e.target.dataset?.ing!=null&&e.target.dataset.f==='qty'){e.preventDefault();sheetCtx.ings.push({id:null,name:'',qty:'',buyer:sheetCtx.def});drawIngs();$('ingList').querySelector(`[data-ing="${sheetCtx.ings.length-1}"]`).focus()}
+});
+window.addEventListener('storage',e=>{if(e.key===KEY&&cloud.mode==='local'){S=load();render()}});
+addEventListener('claude:export',e=>e.detail.setRows('#blist',groups().map(g=>({'品項':g.name,'數量':g.qty,'購買人':g.buyer,'用於':useLabel(g),'已購買':g.bought?'是':'否'}))));
+function route(){const h=location.hash.slice(1);view=['overview','plan','shop','recipes'].includes(h)?h:'overview';if(!$('ov').hidden)closeSheet();render();scrollTo(0,0)}
+addEventListener('hashchange',route);
+route();
+window.claude?.use?.('downloads')?.then(d=>{DL=d}).catch(()=>{});
+startCloud();
+}
+</script>
+</body>
+</html>
